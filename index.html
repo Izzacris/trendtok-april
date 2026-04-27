@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VSO SAFETY FEED: TrendTOK Edition 02</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505; 
+            color: #E0E0E0;
+        }
+
+        /* --- TIKTOK THEME TYPOGRAPHY --- */
+        h1, h2, h3, h4, h5, h6, .tt-font {
+            font-family: 'Proxima Nova', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            letter-spacing: -0.5px;
+        }
+        
+        /* Custom Colors & Glows */
+        .text-tiktok-pink { color: #FE2C55; }
+        .text-aqua-cyan { color: #25F4EE; }
+        .text-amber-warn { color: #f5a623; }
+        .bg-tiktok-pink { background-color: #FE2C55; }
+        .bg-aqua-cyan { background-color: #25F4EE; }
+        .bg-amber-warn { background-color: #f5a623; }
+        
+        .border-tiktok-pink { border-color: #FE2C55; }
+        .border-aqua-cyan { border-color: #25F4EE; }
+
+        .text-glow-pink { text-shadow: 0 0 10px rgba(254, 44, 85, 0.6); }
+        .text-glow-cyan { text-shadow: 0 0 10px rgba(37, 244, 238, 0.6); }
+        .text-glow-amber { text-shadow: 0 0 10px rgba(245, 166, 35, 0.6); }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #25F4EE, #FE2C55); 
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- ADVANCED ANIMATIONS --- */
+        @keyframes scan-glow {
+            0% { left: -100%; }
+            100% { left: 200%; }
+        }
+        .animate-scan {
+            position: relative; overflow: hidden;
+        }
+        .animate-scan::after {
+            content: ''; position: absolute; top: 0; width: 40%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(37, 244, 238, 0.1), transparent);
+            animation: scan-glow 4s infinite linear;
+        }
+
+        @keyframes border-draw {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        .animated-border {
+            background: linear-gradient(90deg, #333, #FE2C55, #333, #25F4EE, #333);
+            background-size: 200% 100%;
+            animation: border-draw 6s linear infinite;
+        }
+
+        /* Continuous Sweep for Buttons */
+        @keyframes sweep {
+            0% { transform: translateX(-100%) skewX(-15deg); }
+            100% { transform: translateX(200%) skewX(-15deg); }
+        }
+        .btn-sweep::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-15deg); animation: sweep 3s infinite; pointer-events: none;
+        }
+
+        /* Glitch effect for headers */
+        .glitch-wrapper { position: relative; display: inline-block; }
+        .glitch-wrapper::before, .glitch-wrapper::after {
+            content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.8;
+        }
+        .glitch-wrapper::before {
+            left: 2px; text-shadow: -1px 0 #FE2C55; clip: rect(24px, 550px, 90px, 0); animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+        .glitch-wrapper::after {
+            left: -2px; text-shadow: -1px 0 #25F4EE; clip: rect(85px, 550px, 140px, 0); animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 44px, 0); }
+            20% { clip: rect(85px, 9999px, 11px, 0); }
+            40% { clip: rect(24px, 9999px, 90px, 0); }
+            60% { clip: rect(90px, 9999px, 85px, 0); }
+            80% { clip: rect(5px, 9999px, 44px, 0); }
+            100% { clip: rect(44px, 9999px, 10px, 0); }
+        }
+
+        /* Form Elements */
+        textarea, input, select {
+            background-color: #121212; border: 1px solid #333; color: #E0E0E0;
+        }
+        textarea:focus, input:focus, select:focus {
+            outline: none; border-color: #25F4EE; box-shadow: 0 0 10px rgba(37, 244, 238, 0.2);
+        }
+
+        .loader {
+            border: 3px solid rgba(255,255,255,0.1); border-top: 3px solid #25F4EE; border-radius: 50%;
+            width: 20px; height: 20px; animation: spin 1s linear infinite; display: inline-block; vertical-align: middle; margin-right: 8px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* --- SPRINT MARATHON ANIMATION --- */
+        .montage-container {
+            position: relative; width: 100%; min-height: 380px; border-radius: 0.75rem; overflow: hidden;
+            background: #0a0a0a; display: flex; align-items: center; justify-content: center;
+        }
+        .data-stream-bg {
+            position: absolute; inset: 0;
+            background: linear-gradient(rgba(37,244,238,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(37,244,238,0.05) 1px, transparent 1px);
+            background-size: 20px 20px; animation: bg-scroll 10s linear infinite;
+        }
+        @keyframes bg-scroll { 0% { transform: translateY(0); } 100% { transform: translateY(20px); } }
+
+        .marathon-track {
+            position: relative; width: 90%; height: 250px; margin-bottom: 1.5rem; border-bottom: 2px solid rgba(254, 44, 85, 0.5);
+            display: flex; flex-direction: column; justify-content: space-around; padding: 10px 0;
+        }
+        .speed-lines {
+            position: absolute; inset: 0; pointer-events: none;
+            background: repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(37,244,238,0.05) 50px, rgba(37,244,238,0.05) 100px);
+            animation: speed-bg 0.5s linear infinite;
+        }
+        @keyframes speed-bg { 0% { background-position: 0 0; } 100% { background-position: -100px 0; } }
+        
+        .track-lane { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15) 50%, transparent); z-index: 1; }
+        .finish-line {
+            position: absolute; right: 5%; top: 0; bottom: 0; width: 8px; z-index: 10;
+            background: repeating-linear-gradient(0deg, #25F4EE, #25F4EE 6px, #050505 6px, #050505 12px);
+            box-shadow: 0 0 15px rgba(37, 244, 238, 0.8);
+        }
+
+        .runner-generic { position: absolute; width: 28px; height: 28px; left: -15%; z-index: 15; }
+        .runner-bob { width: 100%; height: 100%; animation: bob 0.25s ease-in-out infinite alternate; position: relative; }
+        .speed-tail {
+            position: absolute; top: 50%; right: 80%; width: 30px; height: 2px;
+            background: linear-gradient(90deg, transparent, currentColor); transform: translateY(-50%); opacity: 0.8;
+        }
+        
+        .runner-2 { animation: run-across 2.8s linear infinite 0.5s; color: #FE2C55; top: 8%; filter: drop-shadow(0 0 8px #FE2C55); }
+        .runner-3 { animation: run-across 3.5s linear infinite 1.2s; color: #fff; top: 25%; filter: drop-shadow(0 0 5px #fff); }
+        .runner-4 { animation: run-across 3.1s linear infinite 0.2s; color: #f5a623; top: 68%; filter: drop-shadow(0 0 8px #f5a623); }
+        .runner-5 { animation: run-across 2.5s linear infinite 1.8s; color: #aaa; top: 85%; filter: drop-shadow(0 0 5px #aaa); }
+
+        .runner-1-wrapper {
+            position: absolute; width: 32px; height: 32px; z-index: 50;
+            animation: win-race 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            color: #25F4EE; filter: drop-shadow(0 0 12px #25F4EE);
+        }
+        @keyframes win-race {
+            0%   { left: -15%; top: 45%; transform: scale(1); opacity: 0; z-index: 10; }
+            5%   { left: -15%; top: 45%; transform: scale(1); opacity: 1; z-index: 10; }
+            30%  { left: 85%;  top: 45%; transform: scale(1); opacity: 1; z-index: 10; }
+            40%  { left: 40%;  top: 40%; transform: scale(5.5) translateY(5px); opacity: 1; z-index: 60; }
+            85%  { left: 40%;  top: 40%; transform: scale(5.5) translateY(5px); opacity: 1; z-index: 60; }
+            90%  { left: 40%;  top: 40%; transform: scale(5.5) translateY(5px); opacity: 0; z-index: 60; }
+            100% { left: -15%; top: 45%; transform: scale(1); opacity: 0; z-index: 10; }
+        }
+
+        .certificate {
+            position: absolute; top: -2px; right: -10px; width: 12px; height: 16px;
+            background: #fff; border-radius: 1px; box-shadow: 0 0 4px rgba(37,244,238,0.8);
+            opacity: 0; animation: show-cert 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            display: flex; align-items: center; justify-content: flex-start; flex-direction: column; gap: 1.5px; padding: 2px 0;
+        }
+        .cert-header { width: 8px; height: 2px; background: #0056D2; border-radius: 0.5px; }
+        .cert-body { width: 8px; height: 1px; background: #aaa; }
+        .cert-seal { width: 3.5px; height: 3.5px; background: #f5a623; border-radius: 50%; align-self: flex-end; margin-right: 2px; margin-top: 1px; box-shadow: 0 0 2px #f5a623; }
+        .cert-text {
+            position: absolute; top: -12px; right: -26px; width: 40px; font-size: 3px; color: #25F4EE;
+            text-transform: uppercase; font-family: 'Inter', sans-serif; font-weight: 900; text-align: center;
+            opacity: 0; animation: show-cert-text 8s cubic-bezier(0.4, 0, 0.2, 1) infinite; text-shadow: 0 0 1px #000; line-height: 1.2;
+        }
+        @keyframes show-cert {
+            0%, 40% { opacity: 0; transform: scale(0.5) rotate(-20deg) translate(-10px, 10px); }
+            45%, 85% { opacity: 1; transform: scale(1) rotate(10deg) translate(0, 0); }
+            90%, 100% { opacity: 0; }
+        }
+        @keyframes show-cert-text {
+            0%, 40% { opacity: 0; transform: translateY(5px); }
+            45%, 85% { opacity: 1; transform: translateY(0); }
+            90%, 100% { opacity: 0; }
+        }
+        @keyframes run-across { 0% { left: -15%; opacity: 0; } 5% { opacity: 1; } 90% { opacity: 1; } 100% { left: 95%; opacity: 0; } }
+        @keyframes bob { 0% { transform: translateY(0) rotate(5deg); } 100% { transform: translateY(-4px) rotate(-5deg); } }
+
+        /* --- TELEMETRY & UI METRICS --- */
+        @keyframes fill-bar { from { width: 0%; } }
+        .animate-bar { animation: fill-bar 1.5s ease-out forwards; }
+        @keyframes data-stream-scroll { 0% { background-position: 0 0; } 100% { background-position: 20px 0; } }
+        .bg-data-stream {
+            background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.15), rgba(255,255,255,0.15) 4px, transparent 4px, transparent 8px);
+            background-size: 20px 20px; animation: data-stream-scroll 1s linear infinite;
+        }
+        @keyframes smooth-shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        .bg-stable-stream {
+            position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent); animation: smooth-shimmer 2.5s infinite ease-in-out;
+        }
+        .stable-node {
+            position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); z-index: 10; animation: pulse-node 2s infinite alternate;
+        }
+        @keyframes pulse-node {
+            0% { box-shadow: 0 0 5px currentColor; transform: translate(-50%, -50%) scale(0.9); opacity: 0.8; }
+            100% { box-shadow: 0 0 15px currentColor, 0 0 20px currentColor; transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+        }
+        @keyframes micro-jitter {
+            0%, 100% { transform: translate(-50%, -50%) rotate(45deg); }
+            25% { transform: translate(calc(-50% + 2px), -50%) rotate(45deg); }
+            50% { transform: translate(calc(-50% - 1px), -50%) rotate(45deg); }
+            75% { transform: translate(calc(-50% + 1px), -50%) rotate(45deg); }
+        }
+        .live-node { position: absolute; top: 50%; width: 10px; height: 10px; transform: translate(-50%, -50%) rotate(45deg); z-index: 10; }
+        .live-node.jitter { animation: micro-jitter 0.4s infinite; }
+        
+        @keyframes warn-flash {
+            0%, 100% { opacity: 1; box-shadow: 0 0 15px rgba(254, 44, 85, 0.8); }
+            50% { opacity: 0.6; box-shadow: 0 0 5px rgba(254, 44, 85, 0.2); }
+        }
+        .warn-pulse { animation: warn-flash 1s infinite; }
+        
+        @keyframes scanline { 0% { top: -10%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 110%; opacity: 0; } }
+        .auditing-scanline {
+            position: absolute; left: 0; width: 100%; height: 2px; z-index: 10; pointer-events: none;
+            background: linear-gradient(to right, transparent, #25F4EE, transparent); box-shadow: 0 0 10px #25F4EE; animation: scanline 3s linear infinite;
+        }
+
+        @keyframes slide-ekg { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .ekg-monitor { mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); }
+
+        .target-bracket { position: relative; }
+        .target-bracket::before, .target-bracket::after { content: ''; position: absolute; width: 12px; height: 12px; border: 2px solid transparent; transition: all 0.3s; }
+        .target-bracket::before { top: 0; left: 0; border-top-color: currentColor; border-left-color: currentColor; }
+        .target-bracket::after { bottom: 0; right: 0; border-bottom-color: currentColor; border-right-color: currentColor; }
+        .target-bracket:hover::before, .target-bracket:hover::after { width: 20px; height: 20px; }
+
+        .telemetry-perimeter {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 40; border: 1px solid rgba(254, 44, 85, 0.15);
+        }
+        .ekg-head {
+            position: absolute; width: 200px; height: 100px; margin-top: -50px; margin-left: -100px;
+            animation: ekg-trace 12s linear infinite; display: flex; align-items: center; justify-content: center;
+        }
+        @keyframes ekg-trace {
+            0%   { top: 0%; left: 0%; transform: rotate(0deg); }
+            24%  { top: 0%; left: 100%; transform: rotate(0deg); }
+            25%  { top: 0%; left: 100%; transform: rotate(90deg); }
+            49%  { top: 100%; left: 100%; transform: rotate(90deg); }
+            50%  { top: 100%; left: 100%; transform: rotate(180deg); }
+            74%  { top: 100%; left: 0%; transform: rotate(180deg); }
+            75%  { top: 100%; left: 0%; transform: rotate(270deg); }
+            99%  { top: 0%; left: 0%; transform: rotate(270deg); }
+            100% { top: 0%; left: 0%; transform: rotate(360deg); }
+        }
+
+        /* --- STUDIO AUDIO WAVES --- */
+        .cam-audio-visualizer {
+            position: absolute; top: 16px; right: 16px; display: flex; align-items: flex-end; gap: 3px; height: 20px; opacity: 0.8; z-index: 20;
+        }
+        .audio-bar {
+            width: 3px; border-radius: 2px; transform-origin: bottom; animation: eq 0.6s infinite alternate ease-in-out;
+        }
+        @keyframes eq {
+            0% { transform: scaleY(0.2); }
+            100% { transform: scaleY(1); }
+        }
+        .bar-red { background: #FE2C55; box-shadow: 0 0 5px #FE2C55; }
+        .bar-cyan { background: #25F4EE; box-shadow: 0 0 5px #25F4EE; }
+        .audio-bar:nth-child(1) { height: 40%; animation-delay: 0.1s; }
+        .audio-bar:nth-child(2) { height: 80%; animation-delay: 0.3s; }
+        .audio-bar:nth-child(3) { height: 60%; animation-delay: 0.2s; }
+        .audio-bar:nth-child(4) { height: 100%; animation-delay: 0.4s; }
+        .audio-bar:nth-child(5) { height: 50%; animation-delay: 0.1s; }
+
+        .youtube-progress {
+            position: absolute; bottom: 0; left: 0; height: 100%; background: #FE2C55; animation: yt-progress 16s linear infinite;
+        }
+        @keyframes yt-progress { 0% { width: 0%; } 100% { width: 100%; } }
+
+        /* --- NEW PEAK RISING MOUNTAINS --- */
+        @keyframes rise-pano {
+            0% { transform: translateY(100px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 0.3; }
+        }
+        @keyframes rise-side {
+            0% { transform: translateY(150px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 0.6; }
+        }
+        @keyframes rise-main {
+            0% { transform: translateX(-50%) translateY(150px); opacity: 0; }
+            100% { transform: translateX(-50%) translateY(0); opacity: 0.9; }
+        }
+
+        @keyframes float-pano {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes float-side {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes float-main {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-15px); }
+        }
+
+        .mountain-bg { animation: rise-pano 2s cubic-bezier(0.1, 0.8, 0.2, 1) forwards 1.2s, float-pano 8s ease-in-out infinite 3.2s; opacity: 0; position: absolute; bottom: 0; left: 0; width: 100%; }
+        .mountain-left { animation: rise-side 2s cubic-bezier(0.1, 0.8, 0.2, 1) forwards 0.2s, float-side 7s ease-in-out infinite 2.2s; opacity: 0; position: absolute; bottom: 0; left: -10px; }
+        .mountain-right { animation: rise-side 2s cubic-bezier(0.1, 0.8, 0.2, 1) forwards 0.5s, float-side 7.5s ease-in-out infinite 2.5s; opacity: 0; position: absolute; bottom: 0; right: -10px; }
+        .mountain-center { animation: rise-main 2s cubic-bezier(0.1, 0.8, 0.2, 1) forwards 1.8s, float-main 6s ease-in-out infinite 4.3s; opacity: 0; position: absolute; bottom: 0; left: 50%; }
+
+        @keyframes float-boxes {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .float-anim { animation: float-boxes 6s ease-in-out infinite; will-change: transform; }
+        .delay-1 { animation-delay: 1.5s; }
+        .delay-2 { animation-delay: 3s; }
+        .delay-3 { animation-delay: 4.5s; }
+
+        /* Floating Light Particles */
+        @keyframes float-up {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
+        }
+        .data-particle {
+            position: absolute; border-radius: 50%; box-shadow: 0 0 10px currentColor;
+        }
+
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .transform-rotateY-180 { transform: rotateY(180deg); }
+        .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+
+        /* --- NEW: ANIMATED ENERGY PATH --- */
+        .animated-path {
+            stroke-dasharray: 20 20;
+            animation: dash-flow 2s linear infinite;
+        }
+        @keyframes dash-flow {
+            to { stroke-dashoffset: -40; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#25F4EE] selection:text-black p-4 md:p-8 flex justify-center relative">
+
+    <main class="w-full max-w-4xl bg-[#0a0a0a] rounded-2xl overflow-hidden border border-[#222] shadow-[0_0_50px_rgba(0,0,0,0.9)] relative z-10">
+
+        <!-- Animated Background Grid -->
+        <svg class="absolute top-0 left-0 w-full h-full z-0 pointer-events-none opacity-60" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="path-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#25F4EE" stop-opacity="1"/>
+                    <stop offset="50%" stop-color="#FE2C55" stop-opacity="1"/>
+                    <stop offset="100%" stop-color="#25F4EE" stop-opacity="1"/>
+                </linearGradient>
+                <pattern id="grid" width="4" height="4" patternUnits="userSpaceOnUse">
+                    <circle cx="1" cy="1" r="0.2" fill="rgba(37, 244, 238, 0.4)" />
+                </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#grid)" />
+            <path class="animated-path" d="M 5 5 L 80 15 L 80 40 L 20 20 L 20 60 L 80 60 L 85 70 L 80 80 L 70 75 L 75 65 L 80 60 L 80 95 L 5 5 Z" fill="none" stroke="url(#path-grad)" vector-effect="non-scaling-stroke" stroke-width="3" />
+        </svg>
+
+        <div class="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-[rgba(37,244,238,0.08)] to-transparent pointer-events-none z-0"></div>
+
+        <!-- HEADER -->
+        <header class="p-8 md:p-12 border-b border-[#333] relative z-10 text-center bg-[#050505]">
+            <div class="inline-flex items-center gap-2 bg-[#121212] border border-[#333] px-4 py-1.5 rounded-full mb-6 text-xs font-bold uppercase tracking-widest text-gray-400 shadow-md tt-font">
+                <span class="w-2 h-2 rounded-full bg-tiktok-pink animate-pulse"></span>
+                EDITION 02 | APRIL 2026 | VSO INTERNAL
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 glitch-wrapper tt-font" data-text="TrendTOK">
+                <span class="text-aqua-cyan text-glow-cyan">Trend</span><span class="text-tiktok-pink text-glow-pink">TOK</span>
+            </h1>
+            <p class="text-xl md:text-2xl font-semibold text-gray-300 tracking-wide uppercase tt-font">VSO Safety Feed</p>
+        </header>
+
+        <!-- HIGHLY ANIMATED HERO: SEQUENCED RISING MOUNTAINS -->
+        <section class="p-4 md:p-8 bg-transparent relative z-10 overflow-hidden">
+            <div class="relative rounded-3xl overflow-hidden shadow-[0_0_80px_rgba(37,244,238,0.15)] border border-[#222] group bg-[#050505] min-h-[750px] flex flex-col justify-center">
+                
+                <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+                    
+                    <!-- Ambient Auroras -->
+                    <div class="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-tiktok-pink/10 rounded-full blur-[100px] mix-blend-screen animate-[pulse_8s_ease-in-out_infinite]"></div>
+                    <div class="absolute bottom-[20%] right-[-10%] w-[50%] h-[50%] bg-aqua-cyan/10 rounded-full blur-[100px] mix-blend-screen animate-[pulse_10s_ease-in-out_infinite_reverse]"></div>
+                    <div class="absolute bottom-[30%] left-1/2 transform -translate-x-1/2 w-[400px] h-[400px] bg-gradient-to-t from-tiktok-pink/10 to-transparent rounded-full blur-[50px] animate-[pulse_4s_ease-in-out_infinite]"></div>
+
+                    <!-- 1. Panoramic Background Mountain -->
+                    <svg class="h-[70%] mountain-bg" viewBox="0 0 1000 300" preserveAspectRatio="none">
+                        <path d="M0 300 L200 100 L400 250 L650 50 L850 200 L1000 120 L1000 300 Z" fill="rgba(37,244,238,0.05)" stroke="#25F4EE" stroke-width="1" />
+                    </svg>
+
+                    <!-- 2. Left Rising Mountain -->
+                    <svg class="w-[60%] h-[60%] mountain-left" viewBox="0 0 500 300" preserveAspectRatio="none">
+                        <path d="M0 300 L250 50 L500 300 Z" fill="rgba(254,44,85,0.05)" stroke="#FE2C55" stroke-width="2" filter="drop-shadow(0 0 5px #FE2C55)" />
+                        <path d="M250 50 L250 300" stroke="#FE2C55" stroke-width="1" stroke-dasharray="4 4" />
+                        <path d="M125 175 L375 175" stroke="#FE2C55" stroke-width="1" opacity="0.5" />
+                    </svg>
+
+                    <!-- 3. Right Rising Mountain -->
+                    <svg class="w-[60%] h-[60%] mountain-right" viewBox="0 0 500 300" preserveAspectRatio="none">
+                        <path d="M0 300 L250 80 L500 300 Z" fill="rgba(37,244,238,0.05)" stroke="#25F4EE" stroke-width="2" filter="drop-shadow(0 0 5px #25F4EE)" />
+                        <path d="M250 80 L250 300" stroke="#25F4EE" stroke-width="1" stroke-dasharray="4 4" />
+                        <path d="M125 190 L375 190" stroke="#25F4EE" stroke-width="1" opacity="0.5" />
+                    </svg>
+
+                    <!-- 4. Center Main Mountain -->
+                    <svg class="w-[150%] md:w-[100%] max-w-[1100px] mountain-center" viewBox="0 0 1000 400" fill="none">
+                        <path d="M500 50 L100 400 L900 400 Z" fill="url(#peak-glow)" opacity="0.6"/>
+                        <path d="M500 50 L100 400 L900 400 Z" stroke="url(#peak-line)" stroke-width="2.5"/>
+                        <path d="M500 50 L500 400" stroke="url(#peak-line)" stroke-width="2" stroke-dasharray="6 6" opacity="0.8"/>
+                        <path d="M500 50 L300 400" stroke="url(#peak-line)" stroke-width="1" opacity="0.5"/>
+                        <path d="M500 50 L700 400" stroke="url(#peak-line)" stroke-width="1" opacity="0.5"/>
+                        <path d="M385 150 L615 150" stroke="url(#peak-line)" stroke-width="1.5" opacity="0.7"/>
+                        <path d="M270 250 L730 250" stroke="url(#peak-line)" stroke-width="1.5" opacity="0.7"/>
+                        <path d="M155 350 L845 350" stroke="url(#peak-line)" stroke-width="1.5" opacity="0.7"/>
+                        <defs>
+                            <linearGradient id="peak-glow" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FE2C55" stop-opacity="0.3"/>
+                                <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
+                            </linearGradient>
+                            <linearGradient id="peak-line" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#25F4EE" stop-opacity="0"/>
+                                <stop offset="30%" stop-color="#25F4EE" stop-opacity="0.8"/>
+                                <stop offset="50%" stop-color="#FE2C55" stop-opacity="1"/>
+                                <stop offset="70%" stop-color="#25F4EE" stop-opacity="0.8"/>
+                                <stop offset="100%" stop-color="#25F4EE" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+
+                    <!-- Floating Data Particles -->
+                    <div class="absolute inset-0">
+                        <div class="data-particle w-1.5 h-1.5 bg-aqua-cyan text-aqua-cyan left-[20%] animate-[float-up_7s_linear_infinite_1s]"></div>
+                        <div class="data-particle w-2.5 h-2.5 bg-tiktok-pink text-tiktok-pink left-[35%] animate-[float-up_9s_linear_infinite_4s]"></div>
+                        <div class="data-particle w-1 h-1 bg-aqua-cyan text-aqua-cyan left-[60%] animate-[float-up_5s_linear_infinite_0s]"></div>
+                        <div class="data-particle w-2 h-2 bg-tiktok-pink text-tiktok-pink left-[80%] animate-[float-up_8s_linear_infinite_2s]"></div>
+                        <div class="data-particle w-1.5 h-1.5 bg-white text-white left-[50%] animate-[float-up_6s_linear_infinite_5s]"></div>
+                    </div>
+
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent z-0"></div>
+                </div>
+
+                <!-- FRONT CONTENT -->
+                <div class="relative z-10 p-8 md:p-14 text-center mt-6">
+                    
+                    <div class="relative inline-block px-8 py-6 mb-6">
+                        <div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-aqua-cyan opacity-80"></div>
+                        <div class="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-tiktok-pink opacity-80"></div>
+                        <div class="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-tiktok-pink opacity-80"></div>
+                        <div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-aqua-cyan opacity-80"></div>
+                        
+                        <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-white uppercase leading-tight tracking-tight drop-shadow-2xl tt-font m-0">
+                            NEW PEAK <br/> <span class="gradient-text glitch-wrapper tt-font" data-text="UNLOCKED">UNLOCKED</span>
+                        </h2>
+                    </div>
+                    
+                    <div class="max-w-3xl mx-auto bg-black/40 backdrop-blur-xl p-5 rounded-xl border border-white/10 mb-12 shadow-[0_0_30px_rgba(0,0,0,0.8)] relative z-20">
+                        <p class="text-base md:text-lg text-gray-200 font-medium leading-relaxed drop-shadow-lg">
+                            We've started our AI learning journey—now we must find ways to improve our ways of working. It's time to leverage AI to navigate and solve blockers, drive faster RCAs and actions, and actively resolve OHA, CVR, and TCOR issues. <strong class="text-white">The climb continues, and we must constantly chart the path for more learning.</strong>
+                        </p>
+                    </div>
+
+                    <!-- PATHFINDER SECTION -->
+                    <div id="pathfinder-section" class="max-w-4xl mx-auto bg-[#080808] border border-[#222] rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.8)] text-left relative overflow-hidden group/box hover:border-[#333] transition-colors duration-700">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-tiktok-pink to-transparent animate-slide-right opacity-80"></div>
+                        <div class="absolute right-0 top-0 w-96 h-96 bg-tiktok-pink opacity-[0.04] rounded-full blur-[100px] pointer-events-none group-hover/box:opacity-[0.08] transition-opacity"></div>
+                        <div class="absolute left-0 bottom-0 w-96 h-96 bg-aqua-cyan opacity-[0.04] rounded-full blur-[100px] pointer-events-none group-hover/box:opacity-[0.08] transition-opacity"></div>
+
+                        <div class="relative z-10 p-6 md:p-12">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 border-b border-[#222] pb-8">
+                                <div class="flex items-center gap-5">
+                                    <div class="relative w-16 h-16 bg-gradient-to-br from-[rgba(254,44,85,0.15)] to-transparent rounded-2xl border border-tiktok-pink/30 shadow-[inset_0_0_20px_rgba(254,44,85,0.1)] flex items-center justify-center flex-shrink-0 group-hover/box:border-tiktok-pink/60 transition-colors">
+                                        <svg class="w-9 h-9 text-tiktok-pink drop-shadow-[0_0_12px_#FE2C55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M16 8a4 4 0 1 0-8 0c0 1.5.8 2.8 2 3.5v1.5a2 2 0 0 1-2 2H6v4h12v-4h-2a2 2 0 0 1-2-2v-1.5c1.2-.7 2-2 2-3.5z" />
+                                            <rect x="8" y="7" width="3" height="2" rx="0.5" stroke="#25F4EE" class="animate-pulse" />
+                                            <rect x="13" y="7" width="3" height="2" rx="0.5" stroke="#25F4EE" class="animate-pulse" />
+                                            <line x1="11" y1="8" x2="13" y2="8" stroke="#25F4EE" />
+                                            <path d="M15 14h1a2 2 0 0 1 2 2v2" stroke="#FE2C55"/>
+                                            <path d="M18 18v1a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-2" stroke="#FE2C55"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-2xl md:text-3xl font-black text-white uppercase tracking-tight drop-shadow-md tt-font">The Pathfinder Archetype</h3>
+                                        <p class="text-tiktok-pink text-xs font-bold uppercase tracking-widest mt-1.5">Operational Evolution Phase 2</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 flex-wrap">
+                                    <span class="px-3 py-1.5 bg-[#121212] border border-[#333] text-gray-300 text-[10px] font-bold uppercase rounded-md flex items-center gap-2 shadow-sm"><span class="w-1.5 h-1.5 bg-tiktok-pink rounded-full animate-pulse shadow-[0_0_5px_#FE2C55]"></span> Solution-Oriented</span>
+                                    <span class="px-3 py-1.5 bg-[#121212] border border-[#333] text-gray-300 text-[10px] font-bold uppercase rounded-md flex items-center gap-2 shadow-sm"><span class="w-1.5 h-1.5 bg-aqua-cyan rounded-full animate-pulse shadow-[0_0_5px_#25F4EE]"></span> Data-Driven</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#111]/80 backdrop-blur-md border border-[#222] border-l-4 border-l-tiktok-pink p-6 rounded-xl mb-10 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+                                <p class="text-sm md:text-base text-gray-300 leading-relaxed">
+                                    This aligns with our core operating principle <strong class="text-white border-b border-tiktok-pink/50 pb-0.5">"Be Solution-Oriented"</strong>. Pathfinders don't just identify problems; they engineer actionable, data-driven recommendations. They innovate when the path isn't clear, keeping user safety core to growth, and ensure their proposals are strictly grounded in empirical evidence.
+                                </p>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-20">
+                                
+                                <div class="bg-[#111] rounded-2xl p-8 border border-[#222] hover:border-tiktok-pink/50 hover:shadow-[0_15px_40px_rgba(254,44,85,0.15)] transition-all duration-500 relative overflow-hidden flex flex-col group/card float-anim delay-1">
+                                    <div class="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-[#444] group-hover/card:border-tiktok-pink transition-colors duration-300 group-hover/card:scale-125 origin-top-left"></div>
+                                    <div class="absolute bottom-4 right-4 w-4 h-4 border-b-2 border-r-2 border-[#444] group-hover/card:border-tiktok-pink transition-colors duration-300 group-hover/card:scale-125 origin-bottom-right"></div>
+
+                                    <h4 class="text-white font-bold uppercase text-lg md:text-xl mb-2 flex items-center gap-3 tt-font relative z-10">
+                                        <span class="text-tiktok-pink text-2xl drop-shadow-[0_0_8px_#FE2C55]">✨</span> Assess Your Score
+                                    </h4>
+                                    <p class="text-sm text-gray-400 mb-6 leading-relaxed relative z-10">Add your recent traits or actions to calculate your Pathfinder operational baseline.</p>
+                                    
+                                    <div class="relative w-full flex-1 mb-6 group/input">
+                                        <div class="absolute inset-0 bg-tiktok-pink/10 blur-xl rounded-full opacity-0 group-focus-within/input:opacity-100 transition-opacity duration-500"></div>
+                                        <textarea id="trait-input" rows="4" class="w-full h-full relative z-10 p-4 rounded-xl text-sm font-mono bg-[#050505] border border-[#333] text-gray-200 focus:border-tiktok-pink focus:ring-1 focus:ring-tiktok-pink transition-all resize-none placeholder-[#444] shadow-inner" placeholder="> EXEC_QUERY: 'I built a script to automate OHA reporting...'"></textarea>
+                                    </div>
+                                    
+                                    <button id="score-btn" class="w-full py-4 bg-[#1a1a1a] text-tiktok-pink font-black text-sm uppercase tracking-wider rounded-xl border border-[#333] hover:border-tiktok-pink hover:bg-tiktok-pink/10 transition-all flex items-center justify-center gap-3 relative z-10 shadow-md">
+                                        <span class="w-2 h-2 rounded-full bg-tiktok-pink animate-pulse"></span> Rate Me
+                                    </button>
+                                    
+                                    <div id="score-result-container" class="hidden mt-4 bg-[#050505] p-5 rounded-xl border-l-2 border-tiktok-pink border-y border-r border-[#222] relative z-10">
+                                        <div id="score-result" class="text-gray-300 text-sm font-mono whitespace-pre-wrap leading-relaxed"></div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-[#111] rounded-2xl p-8 border border-[#222] hover:border-aqua-cyan/50 hover:shadow-[0_15px_40px_rgba(37,244,238,0.15)] transition-all duration-500 relative overflow-hidden flex flex-col group/card float-anim delay-2">
+                                    <div class="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-[#444] group-hover/card:border-aqua-cyan transition-colors duration-300 group-hover/card:scale-125 origin-top-left"></div>
+                                    <div class="absolute bottom-4 right-4 w-4 h-4 border-b-2 border-r-2 border-[#444] group-hover/card:border-aqua-cyan transition-colors duration-300 group-hover/card:scale-125 origin-bottom-right"></div>
+
+                                    <h4 class="text-white font-bold uppercase text-lg md:text-xl mb-2 flex items-center gap-3 tt-font relative z-10">
+                                        <span class="text-aqua-cyan text-2xl drop-shadow-[0_0_8px_#25F4EE]">🚀</span> Find Your Path
+                                    </h4>
+                                    <p class="text-sm text-gray-400 mb-6 leading-relaxed relative z-10">Input your current role to match with the optimal AI upskilling trajectory.</p>
+                                    
+                                    <div class="relative w-full flex-1 mb-6 group/input">
+                                        <div class="absolute inset-0 bg-aqua-cyan/10 blur-xl rounded-full opacity-0 group-focus-within/input:opacity-100 transition-opacity duration-500"></div>
+                                        <textarea id="role-input" rows="4" class="w-full h-full relative z-10 p-4 rounded-xl text-sm font-mono bg-[#050505] border border-[#333] text-gray-200 focus:border-aqua-cyan focus:ring-1 focus:ring-aqua-cyan transition-all resize-none placeholder-[#444] shadow-inner" placeholder="> EXEC_QUERY: 'QA Lead struggling with manual deep-dives...'"></textarea>
+                                    </div>
+                                    
+                                    <button id="course-btn" class="w-full py-4 bg-[#1a1a1a] text-aqua-cyan font-black text-sm uppercase tracking-wider rounded-xl border border-[#333] hover:border-aqua-cyan hover:bg-aqua-cyan/10 transition-all flex items-center justify-center gap-3 relative z-10 shadow-md">
+                                        <span class="w-2 h-2 rounded-full bg-aqua-cyan animate-pulse"></span> Recommend a Course
+                                    </button>
+                                    
+                                    <div id="course-result-container" class="hidden mt-4 bg-[#050505] p-5 rounded-xl border-l-2 border-aqua-cyan border-y border-r border-[#222] relative z-10">
+                                        <div id="course-result" class="text-gray-300 text-sm font-mono whitespace-pre-wrap leading-relaxed"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TELEMETRY DASHBOARD -->
+        <section class="p-8 md:p-12 border-t border-[#222] bg-[#090909] relative z-10 overflow-hidden" id="telemetry-section">
+            <div class="telemetry-perimeter">
+                <div class="ekg-head text-tiktok-pink">
+                    <svg viewBox="0 0 100 50" class="w-[200px] h-[100px] drop-shadow-[0_0_12px_#FE2C55]" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M 0,25 L 30,25 L 40,5 L 55,45 L 70,10 L 80,25 L 100,25" vector-effect="non-scaling-stroke"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="absolute inset-0 bg-[linear-gradient(rgba(254,44,85,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(37,244,238,0.03)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"></div>
+            <div class="auditing-scanline opacity-20"></div>
+
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 relative z-10">
+                <div class="flex items-center gap-4">
+                    <div class="relative w-32 md:w-48 h-14 bg-[#0a0a0a] rounded-xl border border-tiktok-pink/40 shadow-[inset_0_0_15px_rgba(254,44,85,0.2)] flex items-center overflow-hidden flex-shrink-0 ekg-monitor">
+                        <div class="flex w-[200%] animate-[slide-ekg_3s_linear_infinite] text-tiktok-pink">
+                            <svg class="w-1/2 h-10 drop-shadow-[0_0_8px_#FE2C55]" fill="none" viewBox="0 0 100 24" stroke="currentColor" preserveAspectRatio="none">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M0 12 H20 L25 4 L30 20 L35 12 H60 L65 8 L70 16 L75 12 H100" />
+                            </svg>
+                            <svg class="w-1/2 h-10 drop-shadow-[0_0_8px_#FE2C55]" fill="none" viewBox="0 0 100 24" stroke="currentColor" preserveAspectRatio="none">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M0 12 H20 L25 4 L30 20 L35 12 H60 L65 8 L70 16 L75 12 H100" />
+                            </svg>
+                        </div>
+                        <div class="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0)_50%,rgba(0,0,0,0.4)_50%)] bg-[size:100%_4px] pointer-events-none"></div>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-black text-white uppercase tracking-tight tt-font">
+                            Telemetry <span class="text-tiktok-pink text-glow-pink">Dashboard</span>
+                        </h2>
+                        <p class="text-tiktok-pink text-xs font-bold uppercase tracking-widest mt-1">VSO Global Metrics</p>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-gray-300 mb-10 text-base md:text-lg leading-relaxed relative z-10">
+                As Pathfinders, our instruments dictate our trajectory. This Q2 2026 compass reading highlights incredible momentum in our Efficiency workflows following last month's strategic pivot, while simultaneously illuminating new focal points to conquer as we scale upward.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 relative z-20">
+                <div class="bg-gradient-to-br from-[#161616] to-[#0a0a0a] rounded-2xl p-6 md:p-8 border border-[#333] hover:border-tiktok-pink transition-all duration-300 shadow-[0_5px_20px_rgba(0,0,0,0.5)] group/card relative overflow-hidden flex flex-col float-anim">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-tiktok-pink transform -translate-x-full group-hover/card:translate-x-0 transition-transform duration-500 ease-out"></div>
+                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-tiktok-pink opacity-5 rounded-full blur-3xl group-hover/card:opacity-20 transition-opacity pointer-events-none"></div>
+                    
+                    <h3 class="text-sm font-black text-white uppercase tracking-widest mb-8 flex items-center gap-2 tt-font border-b border-[#222] pb-4">
+                        <span class="w-2.5 h-2.5 bg-tiktok-pink rounded-full shadow-[0_0_8px_#FE2C55]"></span> METRICS
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div class="mb-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-black uppercase tracking-widest text-gray-100 drop-shadow-md tt-font">TCOR</span>
+                                <span class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-aqua-cyan bg-aqua-cyan/10 px-2.5 py-1 rounded-md border border-aqua-cyan/30 shadow-[0_0_8px_rgba(37,244,238,0.2)]">Achieving</span>
+                            </div>
+                            <div class="relative w-full py-1">
+                                <div class="w-full bg-[#050505] h-3.5 rounded-full overflow-hidden border border-[#222] shadow-[inset_0_2px_5px_rgba(0,0,0,0.8)]">
+                                    <div class="bg-gradient-to-r from-[rgba(37,244,238,0.3)] to-aqua-cyan h-full shadow-[0_0_10px_#25F4EE] animate-bar relative overflow-hidden" style="width: 100%">
+                                        <div class="bg-stable-stream"></div>
+                                    </div>
+                                </div>
+                                <div class="stable-node bg-aqua-cyan text-aqua-cyan" style="left: 100%;">
+                                    <div class="absolute inset-0 bg-white opacity-60 animate-ping rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-black uppercase tracking-widest text-gray-100 drop-shadow-md tt-font">CGVR</span>
+                                <span class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-aqua-cyan bg-aqua-cyan/10 px-2.5 py-1 rounded-md border border-aqua-cyan/30 shadow-[0_0_8px_rgba(37,244,238,0.2)]">Achieving</span>
+                            </div>
+                            <div class="relative w-full py-1">
+                                <div class="w-full bg-[#050505] h-3.5 rounded-full overflow-hidden border border-[#222] shadow-[inset_0_2px_5px_rgba(0,0,0,0.8)]">
+                                    <div class="bg-gradient-to-r from-[rgba(37,244,238,0.3)] to-aqua-cyan h-full shadow-[0_0_10px_#25F4EE] animate-bar relative overflow-hidden" style="width: 100%">
+                                        <div class="bg-stable-stream"></div>
+                                    </div>
+                                </div>
+                                <div class="stable-node bg-aqua-cyan text-aqua-cyan" style="left: 100%;">
+                                    <div class="absolute inset-0 bg-white opacity-60 animate-ping rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-black uppercase tracking-widest text-gray-100 drop-shadow-md tt-font">OHA</span>
+                                <span class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-tiktok-pink bg-tiktok-pink/10 px-2.5 py-1 rounded-md border border-tiktok-pink/30 shadow-[0_0_8px_rgba(254,44,85,0.2)] warn-pulse">At Risk</span>
+                            </div>
+                            <div class="relative w-full py-1">
+                                <div class="w-full bg-[#050505] h-3.5 rounded-full overflow-hidden border border-[#222] shadow-[inset_0_2px_5px_rgba(0,0,0,0.8)]">
+                                    <div class="bg-gradient-to-r from-[rgba(254,44,85,0.3)] to-tiktok-pink h-full shadow-[0_0_10px_#FE2C55] animate-bar relative warn-pulse" style="width: 75%">
+                                        <div class="absolute inset-0 bg-data-stream" style="animation-duration: 0.5s;"></div> 
+                                    </div>
+                                </div>
+                                <div class="live-node jitter bg-tiktok-pink shadow-[0_0_20px_#FE2C55]" style="left: 75%;">
+                                    <div class="absolute inset-0 bg-white opacity-80 animate-ping rounded-sm" style="animation-duration: 0.8s;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-black uppercase tracking-widest text-gray-100 drop-shadow-md tt-font">CVR</span>
+                                <span class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-tiktok-pink bg-tiktok-pink/10 px-2.5 py-1 rounded-md border border-tiktok-pink/30 shadow-[0_0_8px_rgba(254,44,85,0.2)] warn-pulse">At Risk</span>
+                            </div>
+                            <div class="relative w-full py-1">
+                                <div class="w-full bg-[#050505] h-3.5 rounded-full overflow-hidden border border-[#222] shadow-[inset_0_2px_5px_rgba(0,0,0,0.8)]">
+                                    <div class="bg-gradient-to-r from-[rgba(254,44,85,0.3)] to-tiktok-pink h-full shadow-[0_0_10px_#FE2C55] animate-bar relative warn-pulse" style="width: 45%">
+                                        <div class="absolute inset-0 bg-data-stream" style="animation-duration: 0.5s;"></div> 
+                                    </div>
+                                </div>
+                                <div class="live-node jitter bg-tiktok-pink shadow-[0_0_20px_#FE2C55]" style="left: 45%;">
+                                    <div class="absolute inset-0 bg-white opacity-80 animate-ping rounded-sm" style="animation-duration: 0.8s;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-[#161616] to-[#0a0a0a] rounded-2xl p-6 md:p-8 border border-[#333] hover:border-aqua-cyan transition-all duration-300 shadow-[0_5px_20px_rgba(0,0,0,0.5)] group/card relative overflow-hidden flex flex-col float-anim delay-2">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-aqua-cyan transform -translate-x-full group-hover/card:translate-x-0 transition-transform duration-500 ease-out"></div>
+                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-aqua-cyan opacity-5 rounded-full blur-3xl group-hover/card:opacity-20 transition-opacity pointer-events-none"></div>
+                    
+                    <h3 class="text-sm font-black text-white uppercase tracking-widest mb-8 flex items-center gap-2 tt-font border-b border-[#222] pb-4">
+                        <span class="w-2.5 h-2.5 bg-aqua-cyan rounded-full shadow-[0_0_8px_#25F4EE]"></span> EFFICIENCY METRICS
+                    </h3>
+                    
+                    <div class="space-y-8">
+                        <div class="mb-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-black uppercase tracking-widest text-gray-100 drop-shadow-md tt-font">SLA</span>
+                                <span class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-amber-warn bg-amber-warn/10 px-2.5 py-1 rounded-md border border-amber-warn/30 shadow-[0_0_8px_rgba(245,166,35,0.2)]">Improving</span>
+                            </div>
+                            <div class="relative w-full py-1">
+                                <div class="w-full bg-[#050505] h-3.5 rounded-full overflow-hidden border border-[#222] shadow-[inset_0_2px_5px_rgba(0,0,0,0.8)]">
+                                    <div class="bg-gradient-to-r from-[rgba(245,166,35,0.3)] to-amber-warn h-full shadow-[0_0_10px_#f5a623] animate-bar relative" style="width: 85%">
+                                        <div class="absolute inset-0 bg-data-stream" style="animation-duration: 2s;"></div>
+                                    </div>
+                                </div>
+                                <div class="live-node jitter bg-amber-warn shadow-[0_0_15px_#f5a623]" style="left: 85%;">
+                                    <div class="absolute inset-0 bg-white opacity-60 animate-ping rounded-sm" style="animation-duration: 1.5s;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-black uppercase tracking-widest text-gray-100 drop-shadow-md tt-font">UR</span>
+                                <span class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-amber-warn bg-amber-warn/10 px-2.5 py-1 rounded-md border border-amber-warn/30 shadow-[0_0_8px_rgba(245,166,35,0.2)]">Improving</span>
+                            </div>
+                            <div class="relative w-full py-1">
+                                <div class="w-full bg-[#050505] h-3.5 rounded-full overflow-hidden border border-[#222] shadow-[inset_0_2px_5px_rgba(0,0,0,0.8)]">
+                                    <div class="bg-gradient-to-r from-[rgba(245,166,35,0.3)] to-amber-warn h-full shadow-[0_0_10px_#f5a623] animate-bar relative" style="width: 88%">
+                                        <div class="absolute inset-0 bg-data-stream" style="animation-duration: 2s;"></div>
+                                    </div>
+                                </div>
+                                <div class="live-node jitter bg-amber-warn shadow-[0_0_15px_#f5a623]" style="left: 88%;">
+                                    <div class="absolute inset-0 bg-white opacity-60 animate-ping rounded-sm" style="animation-duration: 1.5s;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-[#121212] rounded-2xl p-6 md:p-8 border border-amber-warn hover:border-amber-warn/80 transition-all duration-300 shadow-[0_5px_20px_rgba(245,166,35,0.15)] group/rca relative overflow-hidden flex flex-col z-20 mt-8 float-anim delay-3">
+                <div class="absolute top-0 left-0 w-full h-1 bg-amber-warn transform -translate-x-full group-hover/rca:translate-x-0 transition-transform duration-500 ease-out"></div>
+                <div class="absolute right-0 top-0 w-64 h-64 bg-amber-warn opacity-5 blur-[80px] pointer-events-none"></div>
+
+                <h3 class="text-xl md:text-2xl font-black text-white uppercase tracking-tight mb-2 flex items-center gap-2 tt-font">
+                    <span class="text-amber-warn text-2xl drop-shadow-[0_0_8px_#f5a623]">✨</span> RCA & CAP Auto-Drafter
+                </h3>
+                <p class="text-gray-400 text-sm mb-6 leading-relaxed">Missed your weekly targets? Input your metric drop reason below, and the AI will instantly draft a structured Root Cause Analysis and Corrective Action Plan for your BPO Business Review.</p>
+
+                <textarea id="rca-input" rows="4" class="w-full flex-1 p-4 rounded-xl text-sm font-mono bg-[#0a0a0a] border border-[#222] text-white mb-5 focus:border-amber-warn focus:shadow-[0_0_15px_rgba(245,166,35,0.2)] transition-all resize-y" placeholder="e.g. 'Video OHA dropped to 81% due to agent confusion on new Graphic Content policy.'"></textarea>
+                
+                <button id="rca-btn" class="w-full py-4 bg-[#1a1a1a] text-amber-warn font-black text-sm uppercase tracking-wider rounded-xl border border-amber-warn hover:bg-amber-warn hover:text-black transition-all shadow-[0_0_15px_rgba(245,166,35,0.1)]">
+                    ✨ Draft RCA & CAP
+                </button>
+
+                <div id="rca-result-container" class="hidden mt-6 bg-[#0a0a0a] border border-[#333] p-4 rounded-xl">
+                    <div id="rca-result" class="text-gray-300 text-sm font-mono whitespace-pre-wrap leading-relaxed"></div>
+                </div>
+
+                <div class="mt-6 border-t border-[#333] pt-6 relative z-10">
+                    <p class="text-xs text-amber-warn font-semibold text-center leading-relaxed flex items-center justify-center gap-2 bg-[rgba(245,166,35,0.1)] p-3 rounded-lg border border-amber-warn/30">
+                        ⚠️ Reminder: Optimal RCA results require high-precision prompting. To ensure actionable insights, avoid ambiguous data inputs. Rule of AI: Rubbish In, Rubbish Out.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- OHA RADAR -->
+        <section class="p-8 md:p-12 border-t border-[#222] relative overflow-hidden bg-gradient-to-b from-[#121212] to-[#050505] z-10">
+            <div class="auditing-scanline"></div>
+            
+            <div class="absolute right-[5%] top-[5%] text-[8rem] opacity-[0.03] pointer-events-none text-tiktok-pink">
+                <div class="relative">
+                    🎯
+                    <div class="absolute inset-0 rounded-full border border-tiktok-pink animate-[ping_3s_infinite]"></div>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3 mb-6 relative z-10">
+                <span class="text-3xl text-tiktok-pink relative">
+                    🎯
+                    <span class="absolute inset-0 rounded-full bg-tiktok-pink opacity-20 animate-ping"></span>
+                </span>
+                <h2 class="text-3xl font-bold text-white uppercase tracking-tight tt-font">VSO Radar: OHA Activated</h2>
+            </div>
+            
+            <div class="relative z-10 mb-10">
+                <p class="text-gray-400 text-lg leading-relaxed mb-4">
+                    As we navigate new operational peaks, the <strong class="text-white">Overall Human Accuracy (OHA)</strong> metric is being officially incorporated into our quality ecosystem. Think of it as the <strong class="text-aqua-cyan text-glow-cyan">definitive health scorecard</strong> for site performance.
+                </p>
+                <div class="p-4 bg-[rgba(254,44,85,0.05)] border-l-4 border-tiktok-pink rounded-r-lg mb-8">
+                    <p class="text-gray-300 text-sm font-medium">
+                        <strong class="text-tiktok-pink uppercase tracking-widest">Important Clarification:</strong> OHA is <strong class="text-white">NOT</strong> an additional new metric for your teams to manage. It is a high-level, consolidated view that aligns our existing task outputs against a determined ground truth.
+                    </p>
+                </div>
+
+                <div class="flex flex-col bg-[#0a0a0a] p-6 md:p-8 rounded-2xl border border-[#222] shadow-[0_0_30px_rgba(254,44,85,0.05)] hover:border-tiktok-pink/40 transition-colors duration-500 group/summit relative overflow-hidden float-anim">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-tiktok-pink opacity-5 blur-[50px] pointer-events-none"></div>
+                    <div class="absolute bottom-0 left-0 w-32 h-32 bg-aqua-cyan opacity-5 blur-[50px] pointer-events-none"></div>
+                    
+                    <div class="w-full flex flex-col justify-center relative z-10">
+                        <h3 class="text-xl md:text-2xl font-black text-white mb-3 uppercase tracking-tight flex items-center gap-3 tt-font">
+                            <span class="w-2 h-2 bg-tiktok-pink rounded-full animate-pulse shadow-[0_0_8px_#FE2C55]"></span>
+                            Architecting the Baseline
+                        </h3>
+                        <p class="text-gray-300 text-sm md:text-base leading-relaxed mb-6 max-w-3xl">
+                            Last March, our Global TnQ and Operations Leaders convened to blueprint and finalize the deployment of the OHA framework. This strategic convergence ensured our structural quality guardrails are fundamentally hardwired into our operational DNA before we scale to new heights.
+                        </p>
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-tiktok-pink/10 border border-tiktok-pink/30 rounded text-tiktok-pink text-[10px] font-mono uppercase tracking-widest w-fit shadow-[0_0_10px_rgba(254,44,85,0.1)]">
+                            <span class="w-1.5 h-1.5 bg-tiktok-pink rounded-full"></span> SYSTEM_UPDATE_CONFIRMED
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-lg font-bold text-white mb-6 uppercase tracking-wider text-center md:text-left relative z-10 flex items-center gap-2 tt-font">
+                <span class="inline-block w-3 h-3 bg-white"></span>
+                The Three Node Architecture
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+                
+                <div class="flip-card w-full h-64 md:h-72 bg-transparent cursor-pointer perspective-1000 float-anim delay-1">
+                    <div class="flip-card-inner relative w-full h-full text-center transition-transform duration-700 transform-style-3d">
+                        <div class="flip-card-front absolute w-full h-full bg-[#0a0a0a] p-6 target-bracket border border-[#222] flex flex-col items-center justify-center backface-hidden shadow-[0_0_20px_rgba(0,0,0,0.8)]">
+                            <svg viewBox="0 0 100 100" class="w-16 h-16 md:w-20 md:h-20 mb-4 text-tiktok-pink drop-shadow-[0_0_15px_rgba(254,44,85,0.8)]">
+                                <path stroke="currentColor" stroke-width="0.5" opacity="0.3" d="M50 50 L20 20 M50 50 L80 20 M50 50 L80 80 M50 50 L20 80 M50 50 L50 15 M50 50 L85 50 M50 50 L50 85 M50 50 L15 50" />
+                                <circle cx="20" cy="20" r="2" fill="currentColor" opacity="0.6"/>
+                                <circle cx="80" cy="20" r="2" fill="currentColor" opacity="0.6"/>
+                                <circle cx="80" cy="80" r="2" fill="currentColor" opacity="0.6"/>
+                                <circle cx="20" cy="80" r="2" fill="currentColor" opacity="0.6"/>
+                                <circle cx="50" cy="15" r="2" fill="currentColor" opacity="0.6"/>
+                                <circle cx="85" cy="50" r="2" fill="currentColor" opacity="0.6"/>
+                                <circle cx="50" cy="85" r="2" fill="currentColor" opacity="0.6"/>
+                                <circle cx="15" cy="50" r="2" fill="currentColor" opacity="0.6"/>
+                                <g class="text-white drop-shadow-[0_0_10px_rgba(255,255,255,1)]">
+                                   <circle cx="50" cy="42" r="5" fill="currentColor"/>
+                                   <path d="M38 60 Q50 48 62 60" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                </g>
+                                <circle cx="50" cy="50" r="15" fill="none" stroke="currentColor" stroke-width="1" class="animate-ping" opacity="0.8" />
+                            </svg>
+                            <h4 class="text-white font-black text-xl md:text-2xl uppercase tracking-tight tt-font">Moderation <span class="text-tiktok-pink text-glow-pink">OMA</span></h4>
+                        </div>
+                        <div class="flip-card-back absolute w-full h-full bg-[#121212] p-6 border border-tiktok-pink flex flex-col items-start justify-center backface-hidden transform-rotateY-180 shadow-[0_0_30px_rgba(254,44,85,0.2)] rounded-lg">
+                            <div class="absolute right-2 bottom-0 text-7xl font-black opacity-5 pointer-events-none text-tiktok-pink">01</div>
+                            <h4 class="text-white font-black text-lg mb-1 uppercase tracking-tight tt-font">Definition</h4>
+                            <p class="text-[10px] text-tiktok-pink uppercase font-bold tracking-widest mb-4 border-b border-[#333] pb-2 w-full text-left">Primary Drive Focus</p>
+                            <p class="text-sm text-gray-300 leading-relaxed text-left">The accuracy of the original moderator's answer in enforcement cases against the agreed source-of-truth.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flip-card w-full h-64 md:h-72 bg-transparent cursor-pointer perspective-1000 float-anim delay-2">
+                    <div class="flip-card-inner relative w-full h-full text-center transition-transform duration-700 transform-style-3d">
+                        <div class="flip-card-front absolute w-full h-full bg-[#0a0a0a] p-6 target-bracket border border-[#222] flex flex-col items-center justify-center backface-hidden shadow-[0_0_20px_rgba(0,0,0,0.8)]">
+                            <svg viewBox="0 0 100 100" class="w-16 h-16 md:w-20 md:h-20 mb-4 text-aqua-cyan drop-shadow-[0_0_15px_rgba(37,244,238,0.8)]">
+                                <path stroke="currentColor" stroke-width="1" opacity="0.3" d="M25 25 H75 M25 50 H75 M25 75 H75 M25 25 V75 M50 25 V75 M75 25 V75" />
+                                <g><circle cx="25" cy="21" r="3"/><path d="M20 29 Q25 24 30 29" stroke="currentColor" stroke-width="1.5" fill="none"/></g>
+                                <g><circle cx="50" cy="21" r="3"/><path d="M45 29 Q50 24 55 29" stroke="currentColor" stroke-width="1.5" fill="none"/></g>
+                                <g><circle cx="75" cy="21" r="3"/><path d="M70 29 Q75 24 80 29" stroke="currentColor" stroke-width="1.5" fill="none"/></g>
+                                <g><circle cx="25" cy="46" r="3"/><path d="M20 54 Q25 49 30 54" stroke="currentColor" stroke-width="1.5" fill="none"/></g>
+                                <g><circle cx="50" cy="46" r="3"/><path d="M45 54 Q50 49 55 54" stroke="currentColor" stroke-width="1.5" fill="none"/></g>
+                                <g><circle cx="75" cy="46" r="3"/><path d="M70 54 Q75 49 80 54" stroke="currentColor" stroke-width="1.5" fill="none"/></g>
+                                <g><circle cx="25" cy="71" r="3"/><path d="M20 79 Q25 74 30 79" stroke="currentColor" stroke-width="1.5" fill="none"/></g>
+                                <g><circle cx="50" cy="71" r="3"/><path d="M45 79 Q50 74 55 79" stroke="currentColor" stroke-width="1.5" fill="none"/></g>
+                                <g><circle cx="75" cy="71" r="3"/><path d="M70 79 Q75 74 80 79" stroke="currentColor" stroke-width="1.5" fill="none"/></g>
+                                <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="0.5" class="animate-pulse" opacity="0.5" />
+                            </svg>
+                            <h4 class="text-white font-black text-xl md:text-2xl uppercase tracking-tight tt-font">Evaluation <span class="text-aqua-cyan text-glow-cyan">OEA</span></h4>
+                        </div>
+                        <div class="flip-card-back absolute w-full h-full bg-[#121212] p-6 border border-aqua-cyan flex flex-col items-start justify-center backface-hidden transform-rotateY-180 shadow-[0_0_30px_rgba(37,244,238,0.2)] rounded-lg">
+                            <div class="absolute right-2 bottom-0 text-7xl font-black opacity-5 pointer-events-none text-aqua-cyan">02</div>
+                            <h4 class="text-white font-black text-lg mb-1 uppercase tracking-tight tt-font">Definition</h4>
+                            <p class="text-[10px] text-aqua-cyan uppercase font-bold tracking-widest mb-4 border-b border-[#333] pb-2 w-full text-left">Ground Truth Generation</p>
+                            <p class="text-sm text-gray-300 leading-relaxed text-left">The accuracy of each labelling task in different KOM processes (Human Mod, AIM, NSM, CGVR, TCOR, Auto) meant for ground-truth generation.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flip-card w-full h-64 md:h-72 bg-transparent cursor-pointer perspective-1000 float-anim delay-3">
+                    <div class="flip-card-inner relative w-full h-full text-center transition-transform duration-700 transform-style-3d">
+                        <div class="flip-card-front absolute w-full h-full bg-[#0a0a0a] p-6 target-bracket border border-[#222] flex flex-col items-center justify-center backface-hidden shadow-[0_0_20px_rgba(0,0,0,0.8)]">
+                            <svg viewBox="0 0 100 100" class="w-16 h-16 md:w-20 md:h-20 mb-4 text-aqua-cyan drop-shadow-[0_0_15px_rgba(37,244,238,0.8)]">
+                                <path stroke="currentColor" stroke-width="1" opacity="0.3" d="M50 50 L50 20 M50 50 L76 35 M50 50 L76 65 M50 50 L50 80 M50 50 L24 65 M50 50 L24 35" />
+                                <path stroke="currentColor" stroke-width="0.5" opacity="0.2" d="M50 20 L76 35 L76 65 L50 80 L24 65 L24 35 Z" />
+                                <g><circle cx="50" cy="16" r="3"/><path d="M45 24 Q50 19 55 24" stroke="currentColor" stroke-width="1.5" fill="none"/></g>
+                                <g><circle cx="76" cy="31" r="3"/><path d="M71 39 Q76 34 81 39" stroke="currentColor" stroke-width="1.5" fill="none"/></g>
+                                <g><circle cx="76" cy="61" r="3"/><path d="M71 69 Q76 64 81 69" stroke="currentColor" stroke-width="1.5" fill="none"/></g>
+                                <g><circle cx="50" cy="76" r="3"/><path d="M45 84 Q50 79 55 84" stroke="currentColor" stroke-width="1.5" fill="none"/></g>
+                                <g><circle cx="24" cy="61" r="3"/><path d="M19 69 Q24 64 29 69" stroke="currentColor" stroke-width="1.5" fill="none"/></g>
+                                <g><circle cx="24" cy="31" r="3"/><path d="M19 39 Q24 34 29 39" stroke="currentColor" stroke-width="1.5" fill="none"/></g>
+                                <g class="text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.8)] animate-pulse">
+                                    <circle cx="50" cy="46" r="3"/><path d="M45 54 Q50 49 55 54" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                                </g>
+                            </svg>
+                            <h4 class="text-white font-black text-xl md:text-2xl uppercase tracking-tight tt-font">Labelling <span class="text-aqua-cyan text-glow-cyan">OLA</span></h4>
+                        </div>
+                        <div class="flip-card-back absolute w-full h-full bg-[#121212] p-6 border border-aqua-cyan flex flex-col items-start justify-center backface-hidden transform-rotateY-180 shadow-[0_0_30px_rgba(37,244,238,0.2)] rounded-lg">
+                            <div class="absolute right-2 bottom-0 text-7xl font-black opacity-5 pointer-events-none text-aqua-cyan">03</div>
+                            <h4 class="text-white font-black text-lg mb-1 uppercase tracking-tight tt-font">Definition</h4>
+                            <p class="text-[10px] text-aqua-cyan uppercase font-bold tracking-widest mb-4 border-b border-[#333] pb-2 w-full text-left">Label Alignment</p>
+                            <p class="text-sm text-gray-300 leading-relaxed text-left">The accuracy of the original labeller's answer in labelling cases against the agreed source-of-truth.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="neon-glow-cyan bg-[rgba(37,244,238,0.05)] rounded-xl p-8 border border-aqua-cyan relative z-10 mt-8 float-anim delay-4">
+                 <h3 class="text-xl font-bold text-white uppercase tracking-tight mb-2 flex items-center gap-2 tt-font">
+                    <span class="text-aqua-cyan">✨</span> OEA Alignment Simulator
+                </h3>
+                <p class="text-gray-400 text-sm mb-6">Unsure about a tricky policy edge case? Describe the video/content scenario below. The simulated AI will instantly run a 9-moderator Evaluation Panel and predict the Ground Truth consensus to help you align your team.</p>
+
+                <div class="flex flex-col md:flex-row gap-4 mb-4">
+                    <input type="text" id="oea-input" class="flex-1 p-4 rounded-lg text-sm font-mono w-full bg-[#1a1a1a] border border-[#333] text-white" placeholder="e.g. 'A user is playing a violent video game but the screen is only visible in a background mirror.'">
+                    <button id="oea-btn" class="px-6 py-4 bg-aqua-cyan text-black font-bold uppercase tracking-wider rounded border border-aqua-cyan hover:bg-white transition-all shadow-[0_0_15px_rgba(37,244,238,0.4)] whitespace-nowrap">
+                        ✨ SIMULATE CONSENSUS
+                    </button>
+                </div>
+
+                <div id="oea-result-container" class="hidden mt-6 bg-[#1a1a1a] border border-[#333] p-4 rounded-lg">
+                    <div id="oea-result" class="text-gray-300 text-sm font-mono whitespace-pre-wrap leading-relaxed"></div>
+                </div>
+                
+                <div class="mt-6 border-t border-[#333] pt-6 relative z-10">
+                    <p class="text-xs text-aqua-cyan font-semibold text-center leading-relaxed flex items-center justify-center gap-2 bg-[rgba(37,244,238,0.05)] p-3 rounded-lg border border-aqua-cyan/30">
+                        ⚠️ Reminder: This interactive module is a conceptual demonstration. For definitive policy decisions, always refer to OPUS as your single source of truth.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- LEARNING SPRINT -->
+        <section id="learning-sprint" class="p-8 md:p-12 border-t border-[#222] relative z-10">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="text-aqua-cyan animated-icon w-12 h-12 md:w-14 md:h-14 flex-shrink-0 relative">
+                    <div class="absolute inset-0 bg-aqua-cyan opacity-20 blur-xl rounded-full"></div>
+                    <svg class="w-full h-full relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 22c-3 0-5-3-5-7 0-3 1.5-5.5 3.5-6.5.5-.2 1-.2 1.5 0 2 .9 3.5 3.5 3.5 6.5 0 4-2 7-5 7z" fill="rgba(37,244,238,0.1)"/>
+                        <circle cx="8" cy="5" r="1.5" fill="currentColor" stroke="none"/>
+                        <circle cx="12" cy="3" r="2" fill="currentColor" stroke="none"/>
+                        <circle cx="16" cy="5" r="1.5" fill="currentColor" stroke="none"/>
+                        <circle cx="12" cy="15" r="1.5" fill="#FE2C55" stroke="none" class="animate-pulse"/>
+                        <path stroke-linecap="round" stroke-dasharray="1 2" stroke-width="1.2" d="M12 15L9 11M12 15L15 11" stroke="#FE2C55"/>
+                    </svg>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-black text-white uppercase tracking-tight tt-font">
+                    VSO Learning Sprint <span class="text-aqua-cyan text-glow-cyan">Pilot</span>
+                </h2>
+            </div>
+
+            <div class="bg-[#121212] border border-[#333] rounded-xl p-6 md:p-8 shadow-[0_0_30px_rgba(37,244,238,0.05)] relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-aqua-cyan to-tiktok-pink"></div>
+
+                <div class="flex flex-col lg:flex-row gap-8 md:gap-10 mb-8">
+                    <div class="w-full lg:w-[50%] flex flex-col justify-center">
+                        
+                        <div class="montage-container shadow-[0_0_20px_rgba(37,244,238,0.2)] border border-[#333]">
+                            <div class="data-stream-bg"></div>
+                            
+                            <div class="w-full h-full flex flex-col items-center justify-center relative z-10">
+                                
+                                <div class="marathon-track">
+                                    <div class="speed-lines"></div>
+                                    <div class="track-lane"></div>
+                                    <div class="track-lane"></div>
+                                    <div class="track-lane"></div>
+                                    <div class="track-lane"></div>
+                                    <div class="track-lane"></div>
+                                    <div class="finish-line"></div>
+                                    
+                                    <div class="runner-generic runner-2">
+                                        <div class="runner-bob">
+                                            <div class="speed-tail"></div>
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+                                        </div>
+                                    </div>
+                                    <div class="runner-generic runner-3">
+                                        <div class="runner-bob">
+                                            <div class="speed-tail"></div>
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+                                        </div>
+                                    </div>
+                                    <div class="runner-generic runner-4">
+                                        <div class="runner-bob">
+                                            <div class="speed-tail"></div>
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+                                        </div>
+                                    </div>
+                                    <div class="runner-generic runner-5">
+                                        <div class="runner-bob">
+                                            <div class="speed-tail"></div>
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+                                        </div>
+                                    </div>
+
+                                    <!-- The Winner -->
+                                    <div class="runner-1-wrapper">
+                                        <div class="runner-bob">
+                                            <div class="speed-tail"></div>
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+                                            <div class="cert-text">COURSERA<br>CERTIFIED</div>
+                                            <div class="certificate">
+                                                <div class="cert-header"></div>
+                                                <div class="cert-body"></div>
+                                                <div class="cert-body" style="width: 6px;"></div>
+                                                <div class="cert-seal"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-aqua-cyan font-mono text-sm tracking-widest animate-pulse border border-aqua-cyan px-4 py-2 bg-[#121212]">
+                                    LEARNING_SPRINT_IN_PROGRESS
+                                </div>
+                            </div>
+                            
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent z-10 pointer-events-none"></div>
+                            <div class="absolute top-4 left-4 z-20 bg-black/70 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/10 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-tiktok-pink animate-pulse"></span>
+                                <span class="text-xs text-white font-bold tracking-widest uppercase">Week 1 Recap</span>
+                            </div>
+                            <div class="absolute bottom-4 left-4 right-4 z-20 flex items-center gap-3">
+                                <svg class="w-5 h-5 text-white opacity-80" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                <div class="flex-1 h-1.5 bg-gray-600/50 rounded-full overflow-hidden relative">
+                                    <div class="youtube-progress"></div>
+                                </div>
+                                <span class="text-[10px] text-white font-mono tracking-wider font-bold">LIVE</span>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <div class="w-full lg:w-[45%] flex flex-col justify-center">
+                        <div class="bg-[#050505] p-6 md:p-8 rounded-2xl border border-[#222] shadow-[inset_0_0_20px_rgba(0,0,0,0.8)] relative overflow-hidden h-full flex flex-col justify-center">
+                            
+                            <div class="absolute top-0 right-0 w-48 h-48 bg-aqua-cyan opacity-[0.03] blur-[50px] pointer-events-none"></div>
+                            <div class="absolute bottom-0 left-0 w-48 h-48 bg-tiktok-pink opacity-[0.03] blur-[50px] pointer-events-none"></div>
+                            
+                            <h4 class="text-aqua-cyan text-xs font-bold uppercase tracking-widest mb-5 flex items-center gap-2 tt-font">
+                                <span class="w-2 h-2 rounded-full bg-aqua-cyan animate-pulse shadow-[0_0_5px_#25F4EE]"></span> Sprint Status
+                            </h4>
+                            
+                            <p class="text-lg md:text-xl text-white font-semibold leading-relaxed mb-6">
+                                We’ve officially kicked off Week 1 of the VSO Learning Sprint with a massive <strong class="text-aqua-cyan text-glow-cyan bg-[rgba(37,244,238,0.1)] px-2 py-0.5 rounded border border-aqua-cyan/30">971 total learning hours</strong> clocked by 331 active learners. 🚀
+                            </p>
+                            
+                            <div class="h-px w-full bg-gradient-to-r from-[#333] to-transparent mb-6"></div>
+                            
+                            <p class="text-base text-gray-400 leading-relaxed">
+                                Our team is diving deep into the future, with AI for Writing and Communicating leading our top courses at a <strong class="text-tiktok-pink font-bold">71.8% completion rate</strong>. 
+                                <br><br>
+                                A huge shout-out to our Top Learners who combined for 246 hours across 177 unique courses. ✨
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-[#333] pt-6">
+                    <p class="text-white font-bold text-sm text-glow-pink uppercase mb-4 tracking-wide text-center tt-font">
+                        Do you want to be the next Path Finder? Complete the basics here!
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <a href="https://elearning.larkoffice.com/student/training-course-detail/7602950271840323125" target="_blank" class="block p-4 bg-[#1a1a1a] border border-aqua-cyan rounded hover:bg-[rgba(37,244,238,0.1)] transition-colors group relative overflow-hidden shadow-[0_0_10px_rgba(37,244,238,0.1)]">
+                            <div class="absolute left-0 top-0 w-1.5 h-full bg-aqua-cyan"></div>
+                            <div class="flex items-center">
+                                <span class="text-aqua-cyan font-black mr-3 text-lg">1️⃣</span>
+                                <span class="text-gray-200 group-hover:text-white font-semibold transition-colors text-xs uppercase tracking-wide">Complete Google AI Essentials OR Prompting Essentials</span>
+                            </div>
+                        </a>
+                        
+                        <a href="https://elearning.larkoffice.com/student/course-detail/698bf9803abe61cfa2bca0ad" target="_blank" class="block p-4 bg-[#1a1a1a] border border-tiktok-pink rounded hover:bg-[rgba(254,44,85,0.1)] transition-colors group relative overflow-hidden shadow-[0_0_10px_rgba(254,44,85,0.1)]">
+                            <div class="absolute left-0 top-0 w-1.5 h-full bg-tiktok-pink"></div>
+                            <div class="flex items-center">
+                                <span class="text-tiktok-pink font-black mr-3 text-lg">2️⃣</span>
+                                <span class="text-gray-200 group-hover:text-white font-semibold transition-colors text-xs uppercase tracking-wide">Complete Internal AI Tools Training!</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TASTEFULLY ANIMATED LEADER INSIGHTS -->
+        <section class="p-8 md:p-12 border-t border-[#222] bg-[#121212] z-10 relative">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="text-3xl text-tiktok-pink">🧭</span>
+                <h2 class="text-3xl font-bold text-white uppercase tracking-tight tt-font">The Path Forward: Leader Insights</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-[#1a1a1a] p-6 rounded-lg border border-[#333] relative overflow-hidden shadow-md float-anim delay-1 group">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-[#222] overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-aqua-cyan to-transparent animate-slide-right"></div>
+                    </div>
+                    <div class="absolute top-0 left-0 w-1 h-full bg-aqua-cyan group-hover:w-2 transition-all"></div>
+                    
+                    <p class="text-gray-300 italic mb-4 mt-2">"Reaching our new heights requires us to <strong class="text-white">transform how we operate</strong> while remaining grounded on our core capabilities of an operations team. We will know we've reached our new peak when we can reflect on the summit we have climbed together and can <strong class="text-white">look at the world we have transformed together</strong>."</p>
+                    <p class="font-bold text-white uppercase text-sm tracking-wider flex items-center gap-2 tt-font">
+                        <span class="w-4 h-[1px] bg-aqua-cyan inline-block"></span> REID
+                    </p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="bg-[#1a1a1a] p-6 rounded-lg border border-[#333] relative overflow-hidden shadow-md float-anim delay-2 group">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-[#222] overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-tiktok-pink to-transparent animate-slide-right" style="animation-delay: 1s;"></div>
+                    </div>
+                    <div class="absolute top-0 left-0 w-1 h-full bg-tiktok-pink group-hover:w-2 transition-all"></div>
+                    
+                    <p class="text-gray-300 italic mb-4 mt-2">"We stand at the <strong class="text-white">precipice of a global industrial shift</strong>, and in Trust & Safety, we are choosing to lead the way. Our move toward <strong class="text-white">A New Peak</strong> is more than an upgrade, it's a necessity — it is the <strong class="text-white">New Peak of Protection for TnS</strong>. By becoming AI-Enhanced we are successfully <strong class="text-white">Scaling New Heights of Safety</strong> to protect our community of users and creators."</p>
+                    <p class="font-bold text-white uppercase text-sm tracking-wider flex items-center gap-2 tt-font">
+                        <span class="w-4 h-[1px] bg-tiktok-pink inline-block"></span> BERNARD
+                    </p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="bg-[#1a1a1a] p-6 rounded-lg border border-[#333] relative overflow-hidden shadow-md float-anim delay-3 group">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-[#222] overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-tiktok-pink to-transparent animate-slide-right" style="animation-delay: 2s;"></div>
+                    </div>
+                    <div class="absolute top-0 left-0 w-1 h-full bg-tiktok-pink group-hover:w-2 transition-all"></div>
+                    
+                    <p class="text-gray-300 italic mb-4 mt-2">"Reaching a new peak is not just about hitting targets; it is about <strong class="text-white">building a strong, sustainable operation</strong> where quality and human judgment lead the way."</p>
+                    <p class="font-bold text-white uppercase text-sm tracking-wider flex items-center gap-2 tt-font">
+                        <span class="w-4 h-[1px] bg-tiktok-pink inline-block"></span> MARIANE
+                    </p>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="bg-[#1a1a1a] p-6 rounded-lg border border-[#333] relative overflow-hidden shadow-md float-anim delay-4 group">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-[#222] overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-aqua-cyan to-transparent animate-slide-right" style="animation-delay: 3s;"></div>
+                    </div>
+                    <div class="absolute top-0 left-0 w-1 h-full bg-aqua-cyan group-hover:w-2 transition-all"></div>
+                    
+                    <p class="text-gray-300 italic mb-4 mt-2">"For me, “reaching a new peak” means <strong class="text-white">unlocking our teams’ full potential</strong>. Every day we take on a new problem and build new solutions. As leaders, our role is to remove barriers, forge the right partnerships, and create the conditions for teams to do their best work. When we consistently enable that path—day after day—that’s what reaching a new peak looks like."</p>
+                    <p class="font-bold text-white uppercase text-sm tracking-wider flex items-center gap-2 tt-font">
+                        <span class="w-4 h-[1px] bg-aqua-cyan inline-block"></span> SANJEEV
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- REVAMPED LEADERSHIP UNPLUGGED & Q&A CO-PILOT -->
+        <section class="p-8 md:p-12 border-t border-[#222] relative z-10 bg-[#0a0a0a]">
+            <div class="absolute right-0 bottom-0 text-[15rem] opacity-5 pointer-events-none text-aqua-cyan">🎙️</div>
+            
+            <div class="flex flex-col mb-10 relative z-10">
+                <div class="flex items-center gap-4 mb-4 relative z-50">
+                    <div class="socket-wrapper relative w-16 h-16 flex items-center justify-center flex-shrink-0">
+                        <svg class="socket-svg w-14 h-14" viewBox="0 0 100 100">
+                            <rect x="10" y="10" width="80" height="80" rx="15" fill="#050505" stroke="#333" stroke-width="4"/>
+                            <rect x="35" y="35" width="12" height="8" fill="#111" rx="2"/>
+                            <rect x="35" y="55" width="12" height="8" fill="#111" rx="2"/>
+                            <circle cx="65" cy="49" r="6" fill="#111"/>
+                        </svg>
+                        
+                        <div class="flying-plug-wrapper">
+                            <svg class="flying-plug w-20 h-10 opacity-60 hover:opacity-100 transition-opacity duration-500" viewBox="0 0 100 50" fill="none">
+                                <rect x="75" y="15" width="25" height="4" fill="#888" rx="2" />
+                                <rect x="75" y="31" width="25" height="4" fill="#888" rx="2" />
+                                <circle cx="85" cy="25" r="3" fill="#888" />
+                                <path d="M20 5 H75 V45 H20 A15 15 0 0 1 5 30 V20 A15 15 0 0 1 20 5 Z" fill="rgba(37,244,238,0.05)" stroke="#25F4EE" stroke-width="1.5" style="backdrop-filter: blur(4px);" />
+                                <circle cx="30" cy="25" r="4" fill="#25F4EE" class="animate-pulse" opacity="0.5" />
+                                <path d="M5 25 H-20" stroke="#333" stroke-width="4" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h2 class="text-3xl font-black text-white uppercase tracking-tight drop-shadow-md tt-font">VSO Leadership Unplugged</h2>
+                </div>
+                <p class="text-tiktok-pink font-bold uppercase tracking-widest text-sm">Scale New Heights Together</p>
+            </div>
+
+            <!-- UNPLUGGED EVENT CONTAINER -->
+            <div class="flex flex-col lg:flex-row gap-10 relative z-10 mb-12">
+                
+                <!-- Left Side: Event Details & Leaders Card -->
+                <div class="w-full lg:w-1/2 bg-[#121212] rounded-2xl border border-[#333] overflow-hidden shadow-[0_0_30px_rgba(37,244,238,0.1)] flex flex-col relative group float-anim">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-aqua-cyan to-tiktok-pink"></div>
+                    
+                    <!-- Premium Talk Show Interface -->
+                    <div class="talk-show-studio relative">
+                        <!-- Guest 1: Maria -->
+                        <div class="studio-cam group/cam relative">
+                            <!-- LIVE Badge Overlay -->
+                            <div class="absolute top-3 left-3 flex items-center gap-2 z-40 bg-black/70 backdrop-blur px-2 py-1 rounded border border-white/10 shadow">
+                                <span class="w-2 h-2 bg-tiktok-pink rounded-full animate-pulse shadow-[0_0_5px_#FE2C55]"></span>
+                                <span class="text-[9px] text-white font-bold tracking-widest">LIVE</span>
+                            </div>
+                            
+                            <img src="image_c0eb04.jpeg" alt="Maria Obaldo" class="relative z-10 w-full h-full object-cover object-[center_20%] grayscale-[80%] group-hover/cam:grayscale-0 transition-all duration-700 group-hover/cam:scale-105">
+                            
+                            <div class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-white z-20 opacity-50 m-2"></div>
+                            <div class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-white z-20 opacity-50 m-2"></div>
+                            
+                            <div class="studio-overlay group-hover/cam:opacity-80 transition-opacity z-20"></div>
+                            
+                            <!-- Dynamic Moving Soundwaves -->
+                            <div class="cam-audio-visualizer z-30">
+                                <div class="audio-bar bar-red"></div><div class="audio-bar bar-red"></div><div class="audio-bar bar-red"></div><div class="audio-bar bar-red"></div><div class="audio-bar bar-red"></div>
+                            </div>
+                            
+                            <div class="lower-third z-30">
+                                <div class="lower-third-name border-tiktok-pink">Maria Obaldo</div>
+                                <div class="lower-third-title">Reporting & Insights</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Guest 2: Bernard -->
+                        <div class="studio-cam group/cam relative">
+                            <div class="absolute top-3 left-3 flex items-center gap-2 z-40 bg-black/70 backdrop-blur px-2 py-1 rounded border border-white/10 shadow">
+                                <span class="w-2 h-2 bg-aqua-cyan rounded-full animate-pulse shadow-[0_0_5px_#25F4EE]"></span>
+                                <span class="text-[9px] text-white font-bold tracking-widest">LIVE</span>
+                            </div>
+
+                            <img src="image_c0eb5d.jpeg" alt="Bernard Harris" class="relative z-10 w-full h-full object-cover object-[center_20%] grayscale-[80%] group-hover/cam:grayscale-0 transition-all duration-700 group-hover/cam:scale-105">
+                            
+                            <div class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-white z-20 opacity-50 m-2"></div>
+                            <div class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-white z-20 opacity-50 m-2"></div>
+                            
+                            <div class="studio-overlay group-hover/cam:opacity-80 transition-opacity z-20"></div>
+                            
+                            <div class="cam-audio-visualizer z-30">
+                                <div class="audio-bar bar-cyan"></div><div class="audio-bar bar-cyan"></div><div class="audio-bar bar-cyan"></div><div class="audio-bar bar-cyan"></div><div class="audio-bar bar-cyan"></div>
+                            </div>
+                            
+                            <div class="lower-third z-30">
+                                <div class="lower-third-name border-aqua-cyan">Bernard Harris</div>
+                                <div class="lower-third-title">VSO EMEA</div>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <div class="p-6 md:p-8 flex-1 flex flex-col">
+                        <h3 class="text-2xl font-black text-white mb-4 uppercase tracking-tight tt-font">Event Details</h3>
+                        <div class="bg-[#0a0a0a] p-4 rounded-lg border border-[#222] mb-6">
+                            <ul class="text-xs md:text-sm text-gray-300 space-y-3">
+                                <li class="flex gap-3"><span class="text-aqua-cyan text-lg leading-none">📅</span> <div><strong class="text-white">Date:</strong> <br>Thursday, 30th April 2026</div></li>
+                                <li class="flex gap-3"><span class="text-tiktok-pink text-lg leading-none">⏰</span> <div><strong class="text-white">EMEA:</strong> <br>5PM Dublin & Casablanca</div></li>
+                                <li class="flex gap-3"><span class="text-aqua-cyan text-lg leading-none">⏰</span> <div><strong class="text-white">AMS:</strong> <br>9AM San Jose | 10AM Mexico City | 1PM São Paulo</div></li>
+                                <li class="flex gap-3"><span class="text-tiktok-pink text-lg leading-none">⏰</span> <div><strong class="text-white">APAC:</strong> <br>9:30PM GGN | 11PM BKK & JKT | 12AM (+1) KL & SG | 1AM (+1) TKY & SEL</div></li>
+                            </ul>
+                        </div>
+                        <p class="text-xs text-gray-500 italic mb-6">*This will be a virtual event</p>
+                        
+                        <a href="https://applink.larkoffice.com/client/message/link/open?token=Amh%2BOVoVUEAcael6q5VAi8U%3D" target="_blank" class="mt-auto block text-center px-6 py-4 bg-aqua-cyan text-black font-bold uppercase tracking-wider rounded border border-aqua-cyan hover:bg-white transition-all shadow-[0_0_15px_rgba(37,244,238,0.4)]">
+                            🗓️ Mark Your Calendar Now!
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Side: Value Prop & Q&A Call to Action -->
+                <div class="w-full lg:w-1/2 flex flex-col justify-center">
+                    <p class="text-gray-300 mb-4 text-base md:text-lg leading-relaxed">
+                        For the first time ever, we’re bringing you up close with two of our leaders, <strong class="text-white">Maria Obaldo</strong> and <strong class="text-white">Bernard Harris</strong>.
+                    </p>
+                    <p class="text-gray-400 mb-8 text-sm md:text-base leading-relaxed">
+                        Our new <strong class="text-aqua-cyan">Leadership Unplugged</strong> series allows everyone to get up close and personal with our leaders and see how AI is changing the way we work today. You will also have a chance to ask them any of your questions.
+                    </p>
+
+                    <h3 class="text-2xl font-black text-white mb-6 uppercase tracking-tight border-b border-[#333] pb-2 tt-font">What’s in it for you?</h3>
+                    <div class="space-y-4 mb-10">
+                        <div class="bg-[#121212] p-4 rounded-lg border-l-2 border-tiktok-pink hover:bg-[#1a1a1a] transition-colors">
+                            <h4 class="text-white font-bold text-sm mb-1"><span class="text-tiktok-pink mr-2">1.</span>AI, demystified</h4>
+                            <p class="text-gray-400 text-xs md:text-sm">How it’s actually being used in our day-to-day work.</p>
+                        </div>
+                        <div class="bg-[#121212] p-4 rounded-lg border-l-2 border-aqua-cyan hover:bg-[#1a1a1a] transition-colors">
+                            <h4 class="text-white font-bold text-sm mb-1"><span class="text-aqua-cyan mr-2">2.</span>Behind the scenes with leadership</h4>
+                            <p class="text-gray-400 text-xs md:text-sm">What Maria and Bernard really do — beyond titles and org charts.</p>
+                        </div>
+                        <div class="bg-[#121212] p-4 rounded-lg border-l-2 border-tiktok-pink hover:bg-[#1a1a1a] transition-colors">
+                            <h4 class="text-white font-bold text-sm mb-1"><span class="text-tiktok-pink mr-2">3.</span>Ask Me Anything (AMA)</h4>
+                            <p class="text-gray-400 text-xs md:text-sm">No scripts. No filters. Just your questions, answered.</p>
+                        </div>
+                        <div class="bg-[#121212] p-4 rounded-lg border-l-2 border-aqua-cyan hover:bg-[#1a1a1a] transition-colors">
+                            <h4 class="text-white font-bold text-sm mb-1"><span class="text-aqua-cyan mr-2">4.</span>Connect the dots</h4>
+                            <p class="text-gray-400 text-xs md:text-sm">Understand how different teams and functions come together.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULATED AI FEATURE: Q&A CO-PILOT -->
+            <div class="neon-glow-cyan bg-[rgba(37,244,238,0.05)] rounded-xl p-8 border border-aqua-cyan relative z-10 shadow-lg float-anim">
+                 <h3 class="text-xl font-bold text-white uppercase tracking-tight mb-2 flex items-center gap-2 tt-font">
+                    <span class="text-aqua-cyan">✨</span> Q&A Co-Pilot
+                </h3>
+                <p class="text-gray-400 text-sm mb-6">Want to ask Maria or Bernard a tough question but not sure how to phrase it? Type your raw topic below, and the AI will draft a sharp, unfiltered AMA question for you to submit.</p>
+                
+                <div class="flex flex-col md:flex-row gap-4 mb-4">
+                    <input type="text" id="qa-input" class="flex-1 p-4 rounded-lg text-sm font-mono w-full bg-[#1a1a1a] border border-[#333] text-white focus:border-aqua-cyan focus:shadow-[0_0_10px_rgba(37,244,238,0.2)] transition-all" placeholder="e.g. 'I'm worried about AI agents taking over human moderation jobs.'">
+                    <button id="qa-btn" class="px-6 py-4 bg-[#121212] text-aqua-cyan font-bold uppercase tracking-wider rounded border border-aqua-cyan hover:bg-aqua-cyan hover:text-black transition-all shadow-[0_0_15px_rgba(37,244,238,0.2)] whitespace-nowrap">
+                        ✨ DRAFT QUESTION
+                    </button>
+                </div>
+                
+                <div id="qa-result-container" class="hidden mt-6 bg-[#0a0a0a] border border-[#333] p-4 rounded-lg">
+                    <div id="qa-result" class="text-gray-300 text-sm font-mono whitespace-pre-wrap leading-relaxed"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANIMATED CTAS & FOOTER -->
+        <footer class="p-8 md:p-12 bg-gradient-to-t from-[#121212] to-[#050505] border-t border-[#333] relative z-10 overflow-hidden">
+            
+            <div class="text-center mb-10 relative z-10">
+                <h2 class="text-2xl font-black text-white uppercase tracking-tight mb-2 tt-font animate-pulse">Ready to see how others reached new peak?</h2>
+                <p class="text-gray-400 text-sm">Lock in your tools for the Q2 Ascent.</p>
+            </div>
+            
+            <!-- Unified 3-Column Grid for Buttons -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 relative z-10">
+                <!-- CTA Button 1 -->
+                <a href="https://www.coursera.org/programs/leadership-and-development-pathways-for-operations-teams-6y2gh?utm_medium=email&utm_source=other&utm_campaign=orgId:rMq18GX5RI2KtfBl-fSNYw;userId:203686226;FIRST_ENROLLMENT_TRIGGER;date:2026-04-22" target="_blank" class="relative group/btn overflow-hidden rounded-xl p-4 bg-[#121212] border border-[#444] hover:border-gray-400 transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-[0_10px_30px_rgba(255,255,255,0.1)] flex flex-col items-center justify-center text-center btn-sweep">
+                    <span class="text-white font-black text-xs uppercase tracking-widest relative z-10 flex items-center gap-2">📘 Coursera Enrollment</span>
+                </a>
+
+                <!-- CTA Button 2 (Unified Links) -->
+                <a href="https://applink.larkoffice.com/client/message/link/open?token=Alz%2BG9FOQEEEael9V6oADN4%3D" target="_blank" class="relative group/btn overflow-hidden rounded-xl p-4 bg-[#121212] border border-[#444] hover:border-tiktok-pink transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-[0_10px_30px_rgba(254,44,85,0.2)] flex flex-col items-center justify-center text-center btn-sweep">
+                    <span class="text-tiktok-pink group-hover/btn:text-white transition-colors font-black text-xs uppercase tracking-widest relative z-10 flex items-center gap-2">💬 Join Use Case Sharing</span>
+                </a>
+
+                <!-- CTA Button 3 -->
+                <a href="https://applink.larkoffice.com/client/message/link/open?token=Alz%2BG9FOQEEEael9jvRFi8I%3D" target="_blank" class="relative group/btn overflow-hidden rounded-xl p-4 bg-[#121212] border border-[#444] hover:border-aqua-cyan transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-[0_10px_30px_rgba(37,244,238,0.2)] flex flex-col items-center justify-center text-center btn-sweep">
+                    <span class="text-aqua-cyan group-hover/btn:text-white transition-colors font-black text-xs uppercase tracking-widest relative z-10 flex items-center gap-2">🚀 AI Friday RSVP</span>
+                </a>
+            </div>
+
+            <!-- Call for Contributors Module -->
+            <div class="pt-8 border-t border-[#222] flex justify-center relative z-10">
+                <div class="bg-[rgba(254,44,85,0.03)] border border-[#333] hover:border-tiktok-pink/50 rounded-2xl p-6 flex flex-col md:flex-row items-center gap-6 w-full max-w-3xl transition-all duration-500 group shadow-[0_0_20px_rgba(0,0,0,0.5)] relative overflow-hidden float-anim">
+                    <div class="absolute right-0 top-0 w-32 h-32 bg-tiktok-pink opacity-[0.03] blur-[40px] pointer-events-none transition-opacity group-hover:opacity-[0.08]"></div>
+                    
+                    <div class="relative w-16 h-16 flex-shrink-0 flex items-center justify-center bg-gradient-to-b from-[#2a0810] to-[#121212] rounded-full border border-tiktok-pink shadow-[0_0_25px_rgba(254,44,85,0.6),inset_0_0_15px_rgba(254,44,85,0.5)] group-hover:shadow-[0_0_40px_rgba(254,44,85,0.9)] group-hover:scale-110 transition-all duration-500 z-10">
+                        <span class="text-3xl animate-pulse" style="filter: drop-shadow(0 0 12px rgba(255,255,255,0.9)) drop-shadow(0 0 25px #FE2C55);">💡</span>
+                        <div class="absolute inset-0 rounded-full border-2 border-tiktok-pink opacity-50 animate-[ping_2s_ease-out_infinite]"></div>
+                        <div class="absolute inset-0 rounded-full border border-white opacity-20 animate-[ping_3s_ease-in-out_infinite]" style="animation-delay: 0.5s;"></div>
+                    </div>
+                    
+                    <div class="flex-1 text-center md:text-left relative z-10">
+                        <h4 class="text-white font-black uppercase tracking-tight text-lg mb-1 tt-font">Got a massive win to share?</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Want to co-pilot the next TrendTOK drop or flex your team's AI trajectory? Ping <strong class="text-tiktok-pink drop-shadow-[0_0_5px_rgba(254,44,85,0.5)]">Carizza</strong> or <strong class="text-aqua-cyan drop-shadow-[0_0_5px_rgba(37,244,238,0.5)]">Ivan</strong> to claim your spot in Edition 03!
+                        </p>
+                    </div>
+                    
+                    <a href="https://www.larkoffice.com/invitation/page/add_contact/?token=908u47f9-2e60-409c-81b1-ce68643fc0b2&amp;unique_id=ZpKaPU5OrOj8npHD9HSLcA==" target="_blank" class="px-6 py-3 bg-[#1a1a1a] text-gray-300 font-bold text-xs uppercase tracking-wider rounded-xl border border-[#444] group-hover:border-tiktok-pink group-hover:text-tiktok-pink hover:!bg-tiktok-pink hover:!text-white transition-all whitespace-nowrap shadow-md relative z-10 hover:scale-105">
+                        Drop Us A Line 📬
+                    </a>
+                </div>
+            </div>
+
+        </footer>
+
+    </main>
+
+    <!-- 100% STATIC, GITHUB-READY SIMULATED AI ENGINE -->
+    <script>
+        // Universal function to simulate an AI response delay without needing an API key
+        async function simulateAIResponse(buttonId, containerId, resultId, logicCallback) {
+            const btn = document.getElementById(buttonId);
+            const container = document.getElementById(containerId);
+            const resultBox = document.getElementById(resultId);
+            
+            if(!btn || !container || !resultBox) return;
+
+            const originalText = btn.innerHTML;
+            
+            // Set loading state
+            btn.innerHTML = `<span class="loader" style="border-top-color: currentColor;"></span>...`;
+            btn.disabled = true;
+            container.classList.remove('hidden');
+            resultBox.innerHTML = "Processing neural heuristics...";
+
+            // Simulate network delay (1.5 seconds)
+            setTimeout(() => {
+                const resultText = logicCallback();
+                // Parse bold tags to HTML
+                resultBox.innerHTML = resultText.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>');
+                
+                // Restore button
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 1500);
+        }
+
+        // FEATURE 1: Pathfinder Score Assessor
+        document.getElementById('score-btn')?.addEventListener('click', () => {
+            const rawInput = document.getElementById('trait-input')?.value;
+            if (!rawInput || !rawInput.trim()) { alert("Please enter your recent traits or actions."); return; }
+            
+            const input = rawInput.toLowerCase();
+
+            simulateAIResponse('score-btn', 'score-result-container', 'score-result', () => {
+                if (input.length < 15) {
+                    return `I want to give you an accurate baseline score, but I need a bit more context. Could you expand on the specific action or trait you are evaluating? (e.g., instead of "I like manual", try "I prefer manual deep-dives over using scripts").`;
+                }
+
+                if (input.match(/(manual|no|nothing|none|dont|don't|didn't|wait|stop|can't|cannot|hate|dislike)/i)) {
+                    return `**Score: 3/10**\n\nHey there—it looks like your approach might be leaning heavily on legacy, manual workflows. Pathfinders actively hunt for friction points to automate rather than sticking to the old way of doing things. I challenge you to identify just one small manual bottleneck this week and engineer a proactive fix for it. You've got this!`;
+                } 
+                else if (input.match(/(build|automate|create|script|solve|lead|drive|launch|code|fix|improve|initiative)/i)) {
+                    return `**Score: 9.5/10**\n\nFantastic work. Taking the initiative to build and improve workflows demonstrates top-tier solution engineering. By consistently scaling this kind of proactive mindset, you are directly reducing operational drag across the entire hub. Keep pushing the envelope!`;
+                } 
+                else {
+                    return `**Score: 6.5/10**\n\nThis is a solid operational baseline—you are executing your standard tasks reliably. However, to unlock true Pathfinder status, try pushing beyond the standard queue. Look for systemic bottlenecks that you can solve on your own before they escalate.`;
+                }
+            });
+        });
+
+        // FEATURE 2: Path Finder Course Recommender
+        document.getElementById('course-btn')?.addEventListener('click', () => {
+            const rawInput = document.getElementById('role-input')?.value;
+            if (!rawInput || !rawInput.trim()) { alert("Please enter your role or training goal."); return; }
+            
+            const input = rawInput.toLowerCase();
+            simulateAIResponse('course-btn', 'course-result-container', 'course-result', () => {
+                if (input.length < 15) {
+                    return `To recommend the best possible trajectory, I need a little more context about your daily operational hurdles. Could you clarify your role and what exactly you want to solve?`;
+                }
+
+                if (input.match(/(lead|leadership|manage|manager|project|strategy|direct|high level|done with automation)/i)) {
+                    return `**Recommended Path:** 'AI for Leaders & Managers'\n\n**Why it's a match:** Since you are dealing with high-level strategy and moving past basic task execution, we can skip the coding fundamentals. This track dives straight into governing AI-augmented teams, structuring efficient workflows, and driving cross-functional projects at scale.`;
+                } else if (input.match(/(data|report|insights|analyst|metrics|numbers)/i)) {
+                    return `**Recommended Path:** 'Data & Python for Operations'\n\n**Why it's a match:** This is exactly what you need for analytical goals. It helps you graduate from manual deep-dives in Excel to autonomous data orchestration and advanced, automated root cause analyses.`;
+                } else if (input.match(/(policy|qa|quality|auditor|guideline)/i)) {
+                    return `**Recommended Path:** 'Prompt Mastery for Trust & Safety'\n\n**Why it's a match:** In your space, quality and precision are everything. This course elevates how you align large language models with our complex policy matrices, which is an absolute must for dropping those False Positive rates.`;
+                } else {
+                    return `**Recommended Path:** 'AI Agents & Automation Fundamentals'\n\n**Why it's a match:** Think of this as our core foundational bootcamp. It is built specifically to help you eliminate repetitive daily tasks and unlock a totally new tier of personal workflow efficiency.`;
+                }
+            });
+        });
+
+        // FEATURE 3: RCA & CAP Auto-Drafter (EXPERT PM/QA PERSONA, 5-WHYS LOGIC)
+        document.getElementById('rca-btn')?.addEventListener('click', () => {
+            const rawInput = document.getElementById('rca-input')?.value;
+            if (!rawInput || !rawInput.trim()) { alert("Please enter the issue or metric drop reason first."); return; }
+            
+            const input = rawInput.toLowerCase();
+
+            simulateAIResponse('rca-btn', 'rca-result-container', 'rca-result', () => {
+                
+                // Interactive Pushback for Insufficient Data
+                if (input.split(' ').length < 4) {
+                    return `As an expert operations PM, I rely on factual telemetry to drive an accurate 5-Whys analysis. The details provided are currently insufficient. Could you clarify the specific operational drivers? (e.g., "Quality dropped due to agent misclicks on the tobacco policy" or "AHT spiked because of system latency.")`;
+                }
+
+                let rootCause, immediate, longTerm;
+
+                if (input.match(/(misclick|select|wrong title|tag|label|click|interface|ui|system error)/i) && !input.match(/(bug|outage|down|crash)/i)) {
+                    rootCause = `**5-Whys Analysis:**\n1. Why did the metric degrade? Agents applied incorrect policy tags.\n2. Why were incorrect tags applied? High volume led to rapid, imprecise selections (misclicks).\n3. Why are misclicks frequent? The current tagging interface lacks predictive guardrails or confirmation friction for high-risk policies.\n\n**Root Cause:** The variance is driven by cognitive overload and UI friction at the agent level during high-velocity moderation, rather than a fundamental misunderstanding of the policy itself.`;
+                    immediate = "Deploy a quick-reference visual guide mapping the most frequently misclicked policies to the team's immediate communication channels. (Low effort, high immediate impact).";
+                    longTerm = "Partner with Product and Engineering to implement 'smart-tagging' UI enhancements that introduce micro-friction (e.g., a secondary confirmation prompt) for historically error-prone policy selections.";
+                }
+                else if (input.match(/(policy|policies|guideline|rule|confuse|misunderstand|knowledge|tobacco|nicotine)/i)) {
+                    rootCause = `**5-Whys Analysis:**\n1. Why did accuracy drop? Agents applied the policy incorrectly.\n2. Why was it applied incorrectly? There is confusion surrounding the latest operational guidelines.\n3. Why is there confusion? The policy nuances were not effectively localized during the recent rollout.\n\n**Root Cause:** Analysis indicates a structural breakdown in the knowledge cascade. Critical context failed to fully translate to frontline execution, resulting in systemic behavioral drift rather than isolated agent negligence.`;
+                    immediate = "Launch a 15-minute targeted calibration huddle with QA leadership to realign the floor on the specific misunderstood edge cases. (Low effort, high impact alignment).";
+                    longTerm = "Establish a mandatory pre-deployment verification gate using the OEA Simulator to pressure-test agent comprehension before any future policy updates go live. This builds sustainable operational rigor.";
+                } 
+                else if (input.match(/(bug|system|tool|outage|glitch|error|down|crash|slow|latency)/i)) {
+                    rootCause = `**Apollo Model Failure Analysis:**\n1. **Event:** Metric degradation detected.\n2. **Condition:** Unanticipated platform latency occurred.\n3. **Mechanism:** Systemic infrastructure breakdown disrupted standard task routing.\n\n**Root Cause:** This degradation traces directly back to an infrastructure failure. Technical latency artificially inflated handle times and bottlenecked throughput, proving this is a system-side constraint rather than an erosion of human performance.`;
+                    immediate = "Initiate an immediate Sev-2 escalation to Global Engineering and manually reroute the backlog to stable queues to protect current service levels. (Low effort, high impact stabilization).";
+                    longTerm = "Collaborate strategically with the Product team to integrate a dynamic telemetry trigger that automatically pauses SLA timers the moment backend instability is detected.";
+                } 
+                else if (input.match(/(volume|headcount|staff|sick|attrition|spike|backlog|queue)/i)) {
+                    rootCause = `**5-Whys Analysis:**\n1. Why did the metrics drop? Agents sacrificed accuracy for speed to clear the queue.\n2. Why was there a rush? The buffer limits were overwhelmed.\n3. Why were limits overwhelmed? An unforecasted volume spike collided with localized staffing shortages.\n\n**Root Cause:** The operational impact is driven by a critical capacity deficit. The sudden influx of volume bypassed our forecasting thresholds, creating an unsustainable workflow environment.`;
+                    immediate = "Reallocate cross-trained agents from secondary queues and authorize targeted emergency overtime to aggressively burn down the immediate backlog. (Low effort, high immediate impact).";
+                    longTerm = "Overhaul predictive volume forecasting models by integrating AI-driven trend analysis. This will allow operations to dynamically scale staffing buffers ahead of future viral impacts.";
+                } 
+                else {
+                    rootCause = `**5-Whys Analysis:**\n1. Why did the metric degrade? Standard operating procedures were bypassed.\n2. Why were SOPs bypassed? Agents prioritized handle time over accuracy guidelines.\n3. Why was speed prioritized? Competing floor incentives created workflow fatigue.\n\n**Root Cause:** A factual investigation points to a localized execution gap. The root issue stems from inconsistent adherence to established workflows, highlighting a direct misalignment between efficiency targets and quality guardrails on the production floor.`;
+                    immediate = "Execute a targeted floor-walk and conduct brief 1:1 coaching interventions with the bottom quartile of performers to immediately course-correct the behavior. (Low effort, high localized impact).";
+                    longTerm = "Implement a rigorous, randomized weekly auditing cadence focused specifically on this workflow to enforce sustained, long-term operational accountability.";
+                }
+
+                return `Here is an in-depth, strategic breakdown for your BPO Business Review:\n\n${rootCause}\n\n**Targeted Immediate Action Plan:**\n${immediate}\n\n**Strategic Preventive Action Plan:**\n${longTerm}`;
+            });
+        });
+
+        // FEATURE 4: OEA Alignment Simulator (EXPERT PANEL TONE, NO PARROTING)
+        document.getElementById('oea-btn')?.addEventListener('click', () => {
+            const rawInput = document.getElementById('oea-input')?.value;
+            if (!rawInput || !rawInput.trim()) { alert("Please describe the content edge case first."); return; }
+            
+            const input = rawInput.toLowerCase();
+
+            simulateAIResponse('oea-btn', 'oea-result-container', 'oea-result', () => {
+                
+                // Request more context if input is too brief
+                if (input.length < 15 || input.split(' ').length < 3) {
+                    return `To simulate a highly accurate panel vote, I need a bit more detail about the edge case. Could you expand on the specific elements present in the video/content?`;
+                }
+
+                // Violative Content (Catches severe violations and violence)
+                if (input.match(/(blood|fight|weapon|gun|knife|knofe|sword|blade|point|shoot|naked|nude|insult|hate|kill|harm|abuse|violative|slur|porn|die|dead|gore|smoke|drug|tobacco|nicotine|beat|beating|hit|hitting|strike|stick|pole|attack|assault|bully|harass|danger|injury|injure)/i)) {
+                    return `**Predicted Panel Split:** 9 Violative, 0 Not Violative.\n\n**Ground Truth Consensus:** <strong class="text-tiktok-pink">VIOLATIVE</strong>\n\n**Panel Rationale:** The visual or auditory elements described in this scenario represent a direct, zero-tolerance breach of our Community Guidelines regarding harm, aggression, or restricted materials. The panel consensus is strictly aligned; this must be actioned and removed immediately.`;
+                } 
+                // Edge/Ambiguous
+                else if (input.match(/(maybe|unsure|fake|toy|simulated|prank|context|unclear|guess|not sure)/i)) {
+                    return `**Predicted Panel Split:** 5 Violative, 4 Not Violative.\n\n**Ground Truth Consensus:** <strong class="text-amber-warn">ESCALATE TO POLICY</strong>\n\n**Panel Rationale:** This scenario presents overlapping context clues that require a highly nuanced review. Because the simulated panel reached a split decision, protocol dictates we escalate this specific content to the Global Policy team to establish a definitive, documented precedent before taking action.`;
+                }
+                // Safe Content (Default catch-all for normal engagement)
+                else {
+                    return `**Predicted Panel Split:** 9 Not Violative, 0 Violative.\n\n**Ground Truth Consensus:** <strong class="text-aqua-cyan">NOT VIOLATIVE</strong>\n\n**Panel Rationale:** The scenario outlined represents standard, safe community engagement. It does not depict any restricted elements, harmful behavior, or policy breaches, and is fully approved for standard FYP distribution without restrictions.`;
+                } 
+            });
+        });
+
+        // FEATURE 5: Fireside Q&A Co-Pilot (EXPERT COMMUNICATOR & PARAPHRASER)
+        document.getElementById('qa-btn')?.addEventListener('click', () => {
+            const rawInput = document.getElementById('qa-input')?.value;
+            if (!rawInput || !rawInput.trim()) { alert("Please enter a topic first."); return; }
+            
+            const input = rawInput.toLowerCase();
+            simulateAIResponse('qa-btn', 'qa-result-container', 'qa-result', () => {
+                
+                // Insufficient context check
+                if (input.split(' ').length < 3) {
+                    return `To provide an expert, objective paraphrase, I need a bit more context. Could you elaborate on your question? (e.g., instead of "AI tools", try "How do AI tools impact my daily targets?")`;
+                }
+
+                let draft = "";
+                let intro = "Here is a refined, objective, and assertive version of your question for the AMA:\n\n";
+                
+                if (input.match(/(happy|frustrated|angry|changes|too much|overwhelmed|complain|dislike|unhappy|tired)/i)) {
+                    draft = `"Maria and Bernard, with the rapid pace of our recent operational shifts, some teams are experiencing friction adapting to the new workflows. Could you speak to the strategic vision behind these changes and how leadership plans to support the frontline through this transition?"`;
+                }
+                else if (input.match(/(value|benefit|why should i|what do i get|what's in it for me|what is in it for me|adopt|buy-in|in it for me|enhance my)/i)) {
+                    draft = `"As we drive the adoption of new automated workflows, how can we better articulate the tangible, day-to-day benefits for our agents to secure authentic buy-in across the floor?"`;
+                }
+                else if (input.match(/(job|replace|security|fire|worry|worried|displace|take over|headcount|layoff)/i)) {
+                    draft = `"Given the expansion of our AI capabilities, there is natural apprehension regarding job security. Could you outline leadership's roadmap for upskilling our teams to evolve alongside these tools rather than being displaced by them?"`;
+                } 
+                else if (input.match(/(promote|promotion|grow|career|level up|pay|salary|matrix|performance|enhance|skills|upskill|learn|training)/i)) {
+                    draft = `"As our operational models shift toward AI enablement, how will our traditional performance and promotion matrices evolve? Specifically, how can agents who actively develop their automation capabilities translate those skills into tangible career progression?"`;
+                }
+                else if (input.match(/(speed|efficiency|fast|sla|aht|target|metric|score)/i)) {
+                    draft = `"With our current focus on accelerating efficiency and tightening SLAs, what specific operational guardrails are we putting in place to ensure our foundational quality and safety standards aren't compromised in the process?"`;
+                }
+                else if (input.match(/(apply ai|use ai|implement ai|integrate|as moderators|moderation|day to day|daily)/i)) {
+                    draft = `"As we look to integrate AI more deeply into our moderation ecosystems, what specific tactical shifts should our frontline managers anticipate in Q3 to successfully execute on leadership's overarching vision?"`;
+                }
+                else {
+                    // Generic catch-all that is highly professional and does NOT quote the user's input
+                    const templates = [
+                        `*"Looking objectively at the trajectory of our operations and recent feedback from the floor, what do you view as the most critical hurdle for our hubs this quarter, and how can we systematically align our frontline efforts to overcome it?"*`,
+                        `*"Regarding our upcoming operational milestones, what specific frameworks is leadership putting in place this quarter, and what targeted support do you need from the floor to drive this successfully?"*`,
+                        `*"To ensure we maintain operational rigor amidst our current scaling efforts, how is the VSO leadership team planning to address workflow friction at scale, and what actionable directives should we expect?"*`
+                    ];
+                    draft = templates[Math.floor(Math.random() * templates.length)];
+                    return `${intro}${draft}`;
+                }
+
+                return `${intro}*${draft}*`;
+            });
+        });
+
+    </script>
+</body>
+</html>
